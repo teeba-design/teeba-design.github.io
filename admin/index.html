@@ -421,9 +421,9 @@ const busy=(b,on)=>{b.classList.toggle('busy',on);b.disabled=on};
 /* ================= الجلسة ================= */
 const SK='tba-admin-session';
 function saveSess(){sessionStorage.setItem(SK,JSON.stringify({u:S.user,t:S.token,x:Date.now()+CFG.idle}))}
-function readSess(){try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&s.t&&s.x>Date.now())return s}catch(e){}sessionStorage.removeItem(SK);return null}
+function readSess(){try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&s.u&&s.x>Date.now())return s}catch(e){}sessionStorage.removeItem(SK);return null}
 let lastTouch=0;
-function touch(){const n=Date.now();if(n-lastTouch>20000&&S.token){lastTouch=n;saveSess()}}
+function touch(){const n=Date.now();if(n-lastTouch>20000&&S.user){lastTouch=n;saveSess()}}
 function logout(msg){sessionStorage.removeItem(SK);S.token=null;S.user=null;if(msg)sessionStorage.setItem('tba-msg',msg);location.hash='';location.reload()}
 
 /* ================= شاشة الدخول ================= */
@@ -447,7 +447,7 @@ function showLogin(){
     busy(btn,true);
     try{
       const d=await unseal(u.value,pw.querySelector('input').value,VAULT);
-      localStorage.removeItem(FAILK);S.user=d.u;S.token=d.t;saveSess();enterApp();
+      localStorage.removeItem(FAILK);S.user=d.u;S.token=d.t||null;saveSess();enterApp();
     }catch(x){noteFail();await sleep(400);busy(btn,false);err.textContent='اسم المستخدم أو كلمة المرور غلط';form.parentNode.classList.remove('shake');void form.parentNode.offsetWidth;form.parentNode.classList.add('shake');pw.querySelector('input').select()}
   };
   authShell(false,el('h1',null,'لوحة التحكم'),el('p',{class:'lead'},'طيبة الاركوازي — صالون وسبا للسيدات'),form,
@@ -466,12 +466,8 @@ function showSetup(){
   pi.oninput=upd;upd();
   const gen=el('button',{type:'button',class:'gen',onclick:()=>{const g=genPass();pi.value=g;p2.querySelector('input').value=g;pi.type='text';upd();toast('انولدت كلمة مرور قوية — انسخيها واحفظيها بمكان آمن','ok')}},'توليد كلمة مرور قوية تلقائياً');
   const btn=el('button',{class:'btn gold big',type:'submit',style:'margin-top:16px'},el('span',{class:'spin'}),'إنشاء الحساب وتفعيل اللوحة');
-  const help=el('details',{class:'help'},el('summary',null,'شلون أطلع مفتاح GitHub؟'),el('ol',{html:`
-    <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء التوكن</a> (حساب <b>ab-almusawi</b>).</li>
-    <li>الاسم: <b>tayba-admin</b> — Expiration: سنة أو No expiration.</li>
-    <li>Repository access ← <b>Only select repositories</b> ← اختاري <b>tayba-spa</b>.</li>
-    <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b>.</li>
-    <li>اضغطي <b>Generate token</b> وانسخيه والصقيه هنا.</li>`}));
+  const help=helpBox();
+
   const form=el('form',null,
     el('label',{class:'alab'},'اسم المستخدم'),el('div',{class:'inp'},ico('user'),u),
     el('label',{class:'alab'},'كلمة المرور'),p1,meter,el('div',{style:'display:flex;justify-content:space-between;gap:8px;align-items:center'},mt,gen),p2,
@@ -496,6 +492,37 @@ function showSetup(){
     el('div',{class:'asec'},ico('shield'),'المفتاح يتشفر بكلمة المرور (PBKDF2 + AES-256) قبل الحفظ'));
 }
 
+function helpBox(open){return el('details',{class:'help',open:open||null},el('summary',null,'شلون أطلع مفتاح GitHub؟'),el('ol',{html:`
+    <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء التوكن</a> (حساب <b>ab-almusawi</b>).</li>
+    <li>الاسم: <b>tayba-admin</b> — Expiration: سنة أو No expiration.</li>
+    <li>Repository access ← <b>Only select repositories</b> ← اختاري <b>tayba-spa</b>.</li>
+    <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b>.</li>
+    <li>اضغطي <b>Generate token</b> وانسخيه والصقيه هنا.</li>`}))}
+async function ensureToken(){
+  if(S.token||MOCK&&S.token!==null)return true;
+  const err=el('p',{class:'aerr',style:'text-align:right'});
+  const tk=pwInput('tk','github_pat_…','off');tk.querySelector('svg').replaceWith(ico('key'));
+  const cp=pwInput('cp','كلمة المرور','current-password');
+  const btn=el('button',{class:'btn gold',type:'submit'},el('span',{class:'spin'}),'ربط المفتاح');
+  const form=el('form',{class:'mb',autocomplete:'off'},el('p',null,'حتى تنشرين التعديلات على الموقع، لازم تربطين مفتاح GitHub — مرة وحدة بس، وبعدها ما يرجع ينطلب.'),helpBox(true),
+    el('label',{class:'alab'},'مفتاح GitHub'),tk,el('label',{class:'alab'},'كلمة المرور الحالية (حتى يتشفر المفتاح بيها)'),cp,el('div',{class:'mact'},btn),err);
+  const m=modal('ربط مفتاح GitHub',form);
+  form.onsubmit=async e=>{
+    e.preventDefault();err.textContent='';busy(btn,true);
+    const t=tk.querySelector('input').value.trim(),pw=cp.querySelector('input').value;
+    try{
+      if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)&&!MOCK)throw new Error('المفتاح مو صحيح — لازم يبدي بـ github_pat_');
+      VAULT=VAULT||await loadVault();
+      try{await unseal(S.user,pw,VAULT)}catch(x){throw new Error('كلمة المرور غلط')}
+      S.token=t;await gh('');
+      const v2=await seal(S.user,pw,{u:S.user,t});const sha=await getSha(CFG.vault);
+      await putB64(CFG.vault,b64e(te.encode(JSON.stringify(v2,null,1))),'ربط مفتاح لوحة التحكم',sha||undefined);
+      VAULT=v2;saveSess();toast('تم ربط المفتاح ✓','ok');m.close(true);
+    }catch(x){S.token=null;busy(btn,false);err.textContent=x.status!==undefined?apiMsg(x):x.message}
+  };
+  return m.p.then(v=>!!v);
+}
+
 /* ================= المحتوى ================= */
 let C=null,BASE='',BASESHA=null,ST='saved',LOCAL={},CUR='home';
 const isDirty=()=>!!C&&JSON.stringify(C)!==BASE;
@@ -512,9 +539,10 @@ function setStatus(s){
   st.className='st '+m[0];st.replaceChildren(el('i'),el('span',null,m[1]));
   const sb=$('#savebtn');if(sb){sb.disabled=!isDirty()||s==='saving';busy(sb,s==='saving');sb.disabled=!isDirty()||s==='saving'}
 }
-async function loadContent(){const{sha,text}=await getText(CFG.content);C=JSON.parse(text);BASE=JSON.stringify(C);BASESHA=sha}
+async function loadContent(){let sha=null,text;try{({sha,text}=await getText(CFG.content))}catch(e){if(e.status===401||S.token)throw e;const r=await fetch('../'+CFG.content+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw e;text=await r.text()}C=JSON.parse(text);BASE=JSON.stringify(C);BASESHA=sha}
 async function save(){
   if(!isDirty())return toast('ما كو تغييرات جديدة');
+  if(!await ensureToken())return;
   setStatus('saving');
   try{
     const cur=await getSha(CFG.content);
@@ -550,6 +578,7 @@ async function shrink(file,max=1600,q=.84){
 }
 async function uploadImage(file){
   if(!file.type.startsWith('image/'))throw new Error('هذا الملف مو صورة');
+  if(!await ensureToken())throw new Error('لازم تربطين مفتاح GitHub حتى ترفعين صور');
   if(file.size>30e6)throw new Error('الصورة كبيرة كلش (أكثر من 30 ميكا)');
   const blob=await shrink(file);
   const name=`${CFG.uploads}/${new Date().toISOString().slice(0,10)}-${Array.from(rnd(4),b=>b.toString(16).padStart(2,'0')).join('')}.jpg`;
@@ -741,6 +770,7 @@ function pageHome(v){
   v.append(
     el('div',{class:'hero-w'},el('div',null,el('h1',null,'أهلاً بيج 👋'),el('p',null,'من هنا تتحكمين بكل شي بالموقع والمنيو: الصور والكتابة والأسعار. عدّلي، وبعدين اضغطي «حفظ ونشر».')),
       el('div',{class:'act'},el('a',{class:'btn',href:'../',target:'_blank',rel:'noopener'},ico('ext'),'فتح الموقع'),el('a',{class:'btn',href:'../menu/',target:'_blank',rel:'noopener'},ico('ext'),'فتح المنيو'))),
+    S.token?null:el('div',{class:'note',style:'border-color:rgba(243,194,107,.4)'},ico('key'),el('span',{style:'flex:1'},'تكدرين تعدلين كل شي هسه. حتى تنشرين التعديلات على الموقع، اربطي مفتاح GitHub مرة وحدة.'),el('button',{class:'btn sm gold',onclick:()=>ensureToken().then(ok=>ok&&render())},'ربط المفتاح')),
     el('div',{class:'stats'},
       el('div',{class:'stat'},el('b',null,items),el('span',null,'صنف بالمنيو'+(off?` (${off} غير متوفر)`:''))),
       el('div',{class:'stat'},el('b',null,C.menu.sections.length),el('span',null,'أقسام المنيو')),
@@ -793,7 +823,7 @@ function pageSecurity(v){
     mk('تغيير اسم المستخدم',[lab('اسم المستخدم الجديد'),el('div',{class:'inp'},ico('user'),el('input',{name:'nu',required:true,dir:'ltr',autocapitalize:'none'})),lab('كلمة المرور الحالية'),pwInput('cp2','كلمة المرور','current-password')],'تغيير الاسم',async f=>{
       const nu=val(f,'nu').trim(),cp=val(f,'cp2');if(!/^[A-Za-z0-9._-]{3,32}$/.test(nu))throw new Error('3 أحرف أو أكثر، إنكليزي بدون مسافات');
       await verify(cp);await writeVault(nu,cp,S.token);S.user=nu;saveSess();return 'تغير اسم المستخدم ✓'}),
-    mk('تبديل مفتاح GitHub',[el('p',{class:'hint',style:'margin-bottom:6px'},'إذا انتهت صلاحية المفتاح أو تريدين تبدلينه.'),lab('المفتاح الجديد'),(()=>{const x=pwInput('tk','github_pat_…','off');x.querySelector('svg').replaceWith(ico('key'));return x})(),lab('كلمة المرور الحالية'),pwInput('cp3','كلمة المرور','current-password')],'حفظ المفتاح',async f=>{
+    mk(S.token?'تبديل مفتاح GitHub':'ربط مفتاح GitHub',[el('p',{class:'hint',style:'margin-bottom:6px'},'إذا انتهت صلاحية المفتاح أو تريدين تبدلينه.'),lab('المفتاح الجديد'),(()=>{const x=pwInput('tk','github_pat_…','off');x.querySelector('svg').replaceWith(ico('key'));return x})(),lab('كلمة المرور الحالية'),pwInput('cp3','كلمة المرور','current-password')],'حفظ المفتاح',async f=>{
       const tk=val(f,'tk').trim(),cp=val(f,'cp3');await verify(cp);const old=S.token;S.token=tk;
       try{await gh('');await writeVault(S.user,cp,tk)}catch(e){S.token=old;throw e}saveSess();return 'تم تبديل المفتاح ✓'}),
     el('div',{class:'panel'},el('h3',null,'نسخة احتياطية'),el('p',{class:'hint',style:'margin-bottom:14px;font-size:13px'},'نزّلي نسخة من كل محتوى الموقع والمنيو، وتكدرين ترجعيها بأي وقت.'),
@@ -854,12 +884,12 @@ addEventListener('hashchange',()=>{if(C&&$('#view'))render()});
 addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue=''}});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&C){e.preventDefault();save()}});
 ['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,touch,{passive:true}));
-setInterval(()=>{if(S.token&&!readSess())logout('انتهت الجلسة بسبب عدم النشاط — سجّلي الدخول من جديد')},30000);
+setInterval(()=>{if(S.user&&!readSess())logout('انتهت الجلسة بسبب عدم النشاط — سجّلي الدخول من جديد')},30000);
 
 /* ================= البداية ================= */
 (async()=>{
   if(!window.crypto||!crypto.subtle){authShell(false,el('h1',null,'متصفح غير مدعوم'),el('p',{class:'lead'},'افتحي اللوحة من رابط https بمتصفح حديث (كروم أو سفاري).'));return}
-  const s=readSess();if(s){S.user=s.u;S.token=s.t;return enterApp()}
+  const s=readSess();if(s){S.user=s.u;S.token=s.t||null;return enterApp()}
   showLoading();
   try{VAULT=await loadVault()}catch(e){authShell(false,el('h1',null,'تعذر الاتصال'),el('p',{class:'lead'},apiMsg(e)),el('button',{class:'btn gold big',onclick:()=>location.reload()},'إعادة المحاولة'));return}
   VAULT?showLogin():showSetup();
