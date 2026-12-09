@@ -164,6 +164,11 @@ body.ready .hero .r:nth-child(2){transition-delay:.1s}body.ready .hero .r:nth-ch
 .top.on{opacity:1;transform:none}
 .top svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.r{opacity:1;transform:none}.card img{opacity:1}}
+
+/* no entrance animation: show the first screen immediately */
+.bars{display:none!important}
+.hero .r{opacity:1!important;transform:none!important;transition:none!important}
+.hero-bg img{transform:none!important;transition:none!important}
 </style>
 </head>
 <body>
