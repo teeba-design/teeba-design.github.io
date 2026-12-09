@@ -259,14 +259,7 @@ footer svg{width:18px;height:18px}
 </head>
 <body>
 
-<div id="intro" aria-hidden="true">
-  <div>
-    <div class="neon-ta">TA</div>
-    <div class="intro-sub">TEBA ALARKWAZI SPA</div>
-  </div>
-</div>
-
-<!-- NAV -->
+ <!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="brand">
@@ -592,9 +585,9 @@ footer svg{width:18px;height:18px}
 <script>
 (function(){
   const intro=document.getElementById('intro');
-  const start=()=>{intro.classList.add('done');document.body.classList.add('ready');countUp();setTimeout(()=>intro.remove(),1400)};
+  const start=()=>{document.body.classList.add('ready');countUp()};
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(reduce){start()}else{window.addEventListener('load',()=>setTimeout(start,1700));setTimeout(start,4500)}
+  requestAnimationFrame(()=>requestAnimationFrame(start));
 
   // nav
   const nav=document.getElementById('nav');
