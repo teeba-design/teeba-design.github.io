@@ -169,6 +169,21 @@ body.ready .hero .r:nth-child(2){transition-delay:.1s}body.ready .hero .r:nth-ch
 .bars{display:none!important}
 .hero .r{opacity:1!important;transform:none!important;transition:none!important}
 .hero-bg img{transform:none!important;transition:none!important}
+
+/* ===== TA gold logo ===== */
+@keyframes goldShine{0%{background-position:200% 50%}100%{background-position:-100% 50%}}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 14px rgba(217,170,80,.35),0 0 34px rgba(217,170,80,.18),inset 0 0 12px rgba(243,217,164,.12)}50%{box-shadow:0 0 22px rgba(243,206,120,.6),0 0 54px rgba(217,170,80,.3),inset 0 0 16px rgba(243,217,164,.2)}}
+.mark{position:relative;border:0!important;color:transparent!important;text-shadow:none!important;
+  background:linear-gradient(110deg,#7a5418 0%,#c9973a 14%,#f6dd94 26%,#fffbe8 32%,#f3cf73 38%,#b07d27 52%,#e9c46a 66%,#fff4cc 72%,#c9973a 82%,#7a5418 100%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  animation:goldShine 4.5s linear infinite,goldGlow 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(135deg,#6e4a14,#e8c46c 25%,#fff6d0 35%,#c08a2e 55%,#f3d58a 75%,#7a5418) 0 0/250% 250%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:goldShine 4.5s linear infinite}
+@media (prefers-reduced-motion:reduce){.mark,.mark::after{animation:none!important}}
+.mark{font-size:40px!important;padding:2px 20px!important;border-radius:14px!important}
 </style>
 </head>
 <body>
