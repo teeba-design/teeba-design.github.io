@@ -1,0 +1,904 @@
+{
+ "version": 1,
+ "site": {
+  "meta": {
+   "title": "طيبة الاركوازي | صالون وسبا للسيدات — بغداد، الدورة",
+   "description": "طيبة الاركوازي سبا — صالون وسبا للسيدات في بغداد الدورة، شارع المصافي. مكياج، تسريحات، أظافر، رموش، صبغ وتركيب شعر. قسم خاص للمحجبات."
+  },
+  "brand": {
+   "name": "طيبة الاركوازي",
+   "tagline": "صالون وسبا للسيدات",
+   "latin": "Teba Alarkwazi Spa",
+   "logo": "TA",
+   "footerNote": "صالون وسبا للسيدات — بغداد، الدورة"
+  },
+  "contact": {
+   "phone": "07747776497",
+   "whatsapp": "",
+   "instagram": "hoqhh",
+   "threads": "hoqhh",
+   "address": "بغداد – الدورة – شارع المصافي – بالقرب من كلية الفارابي – شارع (مدخل) الواحة",
+   "hours": "يومياً من 10 صباحاً إلى 9 مساءً — عروض الصباح من 10 إلى 2",
+   "mapQuery": "كلية الفارابي الجامعة الدورة بغداد"
+  },
+  "hero": {
+   "image": "img/makeup-hero.jpg",
+   "eyebrow": "Teba Alarkwazi Spa",
+   "line1": "طيبة",
+   "line2": "الاركوازي",
+   "tag": "صالون وسبا للسيدات — الجمال فن.. ونحن نبدع فيه",
+   "lead": "مكياج، تسريحات، أظافر، رموش، صبغ وتركيب شعر طبيعي، وعناية بالبشرة. كادر نسائي محترف، ومواد من براندات عالمية، وقسم خاص للمحجبات.",
+   "ctaPrimary": "اتصلي واحجزي موعدج",
+   "ctaSecondary": "شوفي الأسعار",
+   "bookButton": "احجزي الآن",
+   "stats": [
+    {
+     "value": "29.1",
+     "suffix": "K",
+     "label": "متابعة على انستغرام"
+    },
+    {
+     "value": "989",
+     "suffix": "+",
+     "label": "منشور من أعمالنا"
+    },
+    {
+     "value": "10–9",
+     "suffix": "",
+     "label": "يومياً، صباحاً لمساءً"
+    }
+   ]
+  },
+  "marquee": [
+   "مكياج",
+   "تسريحات",
+   "أظافر",
+   "رموش",
+   "صبغ شعر",
+   "تركيب شعر طبيعي",
+   "حواجب",
+   "بديكير",
+   "عناية بالبشرة"
+  ],
+  "about": {
+   "show": true,
+   "image": "img/owner.jpg",
+   "label": "01 — من نحن",
+   "title": "كل مناسبة تستاهل إطلالة *تليق بجمالج*",
+   "paragraphs": [
+    "بطيبة الاركوازي سبا نآمن إن الجمال فن، وكل تفصيلة بيه تفرق. من نظرة العيون للون الشفايف، ومن تسريحة التخرج لإطلالة العروس، نشتغل بلمستنا الخاصة وبأحدث الترندات.",
+    "كادرنا نسائي ومحترف ومتخصص، وكل المواد اللي نستخدمها من براندات عالمية، حتى تطلعين من عدنا وإنتِ بأحلى صورة."
+   ],
+   "pills": [
+    "للسيدات فقط",
+    "قسم خاص للمحجبات",
+    "براندات عالمية",
+    "كادر نسائي محترف"
+   ],
+   "sign": "Teba Alarkwazi"
+  },
+  "services": {
+   "show": true,
+   "label": "02 — خدماتنا",
+   "title": "كل شي يخص *جمالج*|بمكان واحد",
+   "desc": "من الصبح الباكر لحد الساعة 9 بالليل، نستقبلج بكل خدمات الصالون والسبا.",
+   "cards": [
+    {
+     "image": "img/makeup-bride.jpg",
+     "icon": "",
+     "title": "المكياج",
+     "desc": "ناعم، سموكي، Soft Glam، Aliona وChloé… وإطلالات الخريجات والمناسبات.",
+     "badge": "يبدي من 30 ألف"
+    },
+    {
+     "image": "img/hair-waves.jpg",
+     "icon": "",
+     "title": "التسريحات والشعر",
+     "desc": "ويفي، رفعة كاملة ونص رفعة، شسوار، قص، صبغ، تخصيل وهايلايت.",
+     "badge": "يبدي من 5 آلاف"
+    },
+    {
+     "image": "img/nails.jpg",
+     "icon": "",
+     "title": "الأظافر",
+     "desc": "جل اكستنشن، سترونك، دزاينات فول وترندات، وبديكير ملكي وبالبارافين.",
+     "badge": "يبدي من 15 ألف"
+    },
+    {
+     "image": "img/hair-updo.jpg",
+     "icon": "",
+     "title": "تركيب شعر طبيعي 100%",
+     "desc": "كل الأطوال والألوان وكل تقنيات التركيب. ينغسل ويتصبغ ويتسشور بحرية.",
+     "badge": "40 خصلة من 175 ألف"
+    },
+    {
+     "image": "",
+     "icon": "🎀",
+     "title": "قسم خاص للمحجبات",
+     "desc": "خصوصية وراحة تامة، والصالون للسيدات فقط. دللي نفسج وإنتِ مرتاحة.",
+     "badge": "للسيدات فقط"
+    },
+    {
+     "image": "img/makeup-glam.jpg",
+     "icon": "",
+     "title": "الرموش والحواجب والبشرة",
+     "desc": "رموش يومية وأسبوعية ودائمية، لفتنك حواجب، تنظيف وتقشير بشرة.",
+     "badge": "يبدي من 5 آلاف"
+    }
+   ]
+  },
+  "prices": {
+   "show": true,
+   "label": "03 — قائمة الأسعار",
+   "title": "أسعار *واضحة*|وبدون مفاجآت",
+   "desc": "الأسعار بالدينار العراقي (بالألف) حسب آخر قائمة منشورة. بعض الخدمات تختلف حسب طول الشعر وكثافته.",
+   "note": "* الأسعار ممكن تتغير. للتأكد اتصلي على 07747776497.",
+   "tabs": [
+    {
+     "name": "الأظافر والبديكير",
+     "rows": [
+      {
+       "name": "جل اكستنشن",
+       "note": "",
+       "price": "15",
+       "unit": "ألف"
+      },
+      {
+       "name": "جل اكستنشن مع دزاين أظفرين",
+       "note": "",
+       "price": "20",
+       "unit": "ألف"
+      },
+      {
+       "name": "جل اكستنشن فول دزاين",
+       "note": "",
+       "price": "25",
+       "unit": "ألف"
+      },
+      {
+       "name": "جل اكستنشن دزاين دفن",
+       "note": "",
+       "price": "35",
+       "unit": "ألف"
+      },
+      {
+       "name": "إدامة جل اكستنشن",
+       "note": "فول دزاين",
+       "price": "20",
+       "unit": "ألف"
+      },
+      {
+       "name": "سترونك مع دزاين",
+       "note": "",
+       "price": "18",
+       "unit": "ألف"
+      },
+      {
+       "name": "إزالة",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      },
+      {
+       "name": "جل قدم بناء أظفرين",
+       "note": "",
+       "price": "15",
+       "unit": "ألف"
+      },
+      {
+       "name": "سترونك قدم",
+       "note": "",
+       "price": "12",
+       "unit": "ألف"
+      },
+      {
+       "name": "بديكير عادي",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      },
+      {
+       "name": "بديكير ملكي",
+       "note": "",
+       "price": "8",
+       "unit": "آلاف"
+      },
+      {
+       "name": "بديكير مع شمع البارافين",
+       "note": "",
+       "price": "15",
+       "unit": "ألف"
+      },
+      {
+       "name": "بديكير مع مساج",
+       "note": "",
+       "price": "20",
+       "unit": "ألف"
+      }
+     ]
+    },
+    {
+     "name": "الصالون والتسريحات",
+     "rows": [
+      {
+       "name": "قص أطراف",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      },
+      {
+       "name": "قص كذلة",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      },
+      {
+       "name": "قص شعر كامل",
+       "note": "",
+       "price": "10",
+       "unit": "آلاف"
+      },
+      {
+       "name": "شسوار",
+       "note": "حسب طول الشعر",
+       "price": "5–10",
+       "unit": "آلاف"
+      },
+      {
+       "name": "ويفي",
+       "note": "حسب طول الشعر",
+       "price": "15–20",
+       "unit": "ألف"
+      },
+      {
+       "name": "تسريحة نص رفعة",
+       "note": "",
+       "price": "25",
+       "unit": "ألف"
+      },
+      {
+       "name": "تسريحة رفعة كاملة",
+       "note": "",
+       "price": "35",
+       "unit": "ألف"
+      },
+      {
+       "name": "لفتنك حواجب",
+       "note": "",
+       "price": "25",
+       "unit": "ألف"
+      },
+      {
+       "name": "حف وجه كامل",
+       "note": "",
+       "price": "10",
+       "unit": "آلاف"
+      },
+      {
+       "name": "واكس وجه",
+       "note": "",
+       "price": "15",
+       "unit": "ألف"
+      },
+      {
+       "name": "حف حاجب وفوق الشفة",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      },
+      {
+       "name": "تقشير وجه",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      }
+     ]
+    },
+    {
+     "name": "المكياج والرموش",
+     "rows": [
+      {
+       "name": "ميك أب فقط",
+       "note": "",
+       "price": "30",
+       "unit": "ألف"
+      },
+      {
+       "name": "ميك أب مع رموش",
+       "note": "",
+       "price": "35",
+       "unit": "ألف"
+      },
+      {
+       "name": "ميك أب VIP",
+       "note": "مع رموش وعدسات",
+       "price": "50",
+       "unit": "ألف"
+      },
+      {
+       "name": "رموش يومية",
+       "note": "",
+       "price": "5",
+       "unit": "آلاف"
+      },
+      {
+       "name": "رموش أسبوعية طرفية",
+       "note": "",
+       "price": "10",
+       "unit": "آلاف"
+      },
+      {
+       "name": "رموش أسبوعية كاملة",
+       "note": "",
+       "price": "15",
+       "unit": "ألف"
+      },
+      {
+       "name": "رموش دائمية طرفية",
+       "note": "",
+       "price": "20",
+       "unit": "ألف"
+      },
+      {
+       "name": "رموش دائمية — جميع الرسمات",
+       "note": "",
+       "price": "25",
+       "unit": "ألف"
+      },
+      {
+       "name": "رموش كثيفة جداً",
+       "note": "",
+       "price": "35",
+       "unit": "ألف"
+      },
+      {
+       "name": "إزالة رموش",
+       "note": "",
+       "price": "10",
+       "unit": "آلاف"
+      }
+     ]
+    },
+    {
+     "name": "صبغ الشعر",
+     "rows": [
+      {
+       "name": "صبغ جذور",
+       "note": "",
+       "price": "20",
+       "unit": "ألف"
+      },
+      {
+       "name": "صبغ الشعر",
+       "note": "يبدي من، حسب الطول",
+       "price": "35",
+       "unit": "ألف"
+      },
+      {
+       "name": "سحب بارد",
+       "note": "يبدي من، حسب الطول",
+       "price": "35",
+       "unit": "ألف"
+      },
+      {
+       "name": "تخصيل شعر",
+       "note": "يبدي من، حسب الطول",
+       "price": "50",
+       "unit": "ألف"
+      },
+      {
+       "name": "هايلايت شعر",
+       "note": "يبدي من، حسب الطول",
+       "price": "50",
+       "unit": "ألف"
+      },
+      {
+       "name": "مسرح فقط",
+       "note": "يبدي من، حسب الطول",
+       "price": "30",
+       "unit": "ألف"
+      },
+      {
+       "name": "مسرح + معالج",
+       "note": "يبدي من، حسب الطول",
+       "price": "40",
+       "unit": "ألف"
+      },
+      {
+       "name": "معالج شعر",
+       "note": "كل الأطوال، اتصلي للاستفسار",
+       "price": "—",
+       "unit": ""
+      }
+     ]
+    },
+    {
+     "name": "تركيب الشعر",
+     "rows": [
+      {
+       "name": "ألوان غامقة (كوكيز)",
+       "note": "كل 40 خصلة",
+       "price": "175,000",
+       "unit": "د.ع"
+      },
+      {
+       "name": "ألوان فاتحة",
+       "note": "كل 40 خصلة",
+       "price": "200,000",
+       "unit": "د.ع"
+      },
+      {
+       "name": "تركيب الخصلة الواحدة",
+       "note": "",
+       "price": "500",
+       "unit": "د.ع"
+      },
+      {
+       "name": "إزالة الخصلة الواحدة",
+       "note": "",
+       "price": "500",
+       "unit": "د.ع"
+      },
+      {
+       "name": "تركيب وإدامة الخصلة الواحدة",
+       "note": "",
+       "price": "1,000",
+       "unit": "د.ع"
+      }
+     ]
+    }
+   ]
+  },
+  "offers": {
+   "show": true,
+   "label": "04 — العروض",
+   "title": "الدلال بأسعار *تجنن*",
+   "desc": "لا تفوتين الفرصة، دللي نفسج بأحلى الأسعار وجيبي صديقتج وياج.",
+   "cards": [
+    {
+     "badge": "🔥 عروض الصباح",
+     "title": "عروض الصباح",
+     "time": "⏰ يومياً من 10 صباحاً إلى 2 ظهراً، والأسبقية للحضور بدون حجز",
+     "bigValue": "",
+     "bigText": "",
+     "rows": [
+      {
+       "name": "جل اكستنشن",
+       "price": "15 ألف"
+      },
+      {
+       "name": "جل اكستنشن + جلش",
+       "price": "18 ألف"
+      },
+      {
+       "name": "جل + دزاين أظفرين",
+       "price": "20 ألف"
+      },
+      {
+       "name": "جل اكستنشن Full Design",
+       "price": "25 ألف"
+      },
+      {
+       "name": "بديكير",
+       "price": "5 آلاف"
+      },
+      {
+       "name": "تنظيف بشرة",
+       "price": "10 آلاف"
+      },
+      {
+       "name": "تسريحات شعر",
+       "price": "20–35 ألف"
+      }
+     ]
+    },
+    {
+     "badge": "🎓 عروض الخريجات",
+     "title": "إطلالة التخرج",
+     "time": "ميك أب + تسريحة بسيطة + رموش",
+     "bigValue": "60",
+     "bigText": "ألف فقط",
+     "rows": [
+      {
+       "name": "ميك أب مع رموش (منفرد)",
+       "price": "35 ألف"
+      },
+      {
+       "name": "تسريحات (منفرد)",
+       "price": "25–35 ألف"
+      },
+      {
+       "name": "نستقبل الخريجات من الصبح الباكر",
+       "price": "☀️"
+      }
+     ]
+    }
+   ]
+  },
+  "gallery": {
+   "show": true,
+   "label": "05 — من أعمالنا",
+   "title": "جمال *التفاصيل*",
+   "desc": "لقطات حقيقية من شغلنا، وأكثر من 989 منشور تلگينه على صفحتنا.",
+   "button": "شوفي كل أعمالنا على انستغرام",
+   "images": [
+    {
+     "src": "img/makeup-hero.jpg",
+     "caption": "مكياج سهرة"
+    },
+    {
+     "src": "img/makeup-bride.jpg",
+     "caption": "Soft Glam"
+    },
+    {
+     "src": "img/hair-waves.jpg",
+     "caption": "ويفي وضفيرة"
+    },
+    {
+     "src": "img/makeup-glam.jpg",
+     "caption": "ترند Aliona"
+    },
+    {
+     "src": "img/nails.jpg",
+     "caption": "جل اكستنشن"
+    },
+    {
+     "src": "img/hair-updo.jpg",
+     "caption": "تسريحة رفعة"
+    }
+   ]
+  },
+  "booking": {
+   "show": true,
+   "label": "06 — الحجز والموقع",
+   "title": "ثبّتي *موعدج*",
+   "desc": "الحجز مطلوب لمواعيد المناسبات والتخرج، والأسبقية للحضور بباقي الخدمات.",
+   "steps": [
+    {
+     "title": "اتصلي علينا",
+     "text": "كلمينا على 07747776497 واختاري الخدمة والوقت اللي يناسبج."
+    },
+    {
+     "title": "احجزي قبلها بيوم على الأقل",
+     "text": "لمواعيد التخرج والمناسبات، الحجز إلزامي قبل الموعد بيوم على الأقل."
+    },
+    {
+     "title": "ادفعي مبلغ الحجز",
+     "text": "بالحضور للصالون وقص وصل لتثبيت الموعد، أو بالتحويل عن طريق الماستر كارد."
+    },
+    {
+     "title": "تعالي وتدللي",
+     "text": "نستقبلج يومياً من 10 الصبح لحد 9 بالليل. للسيدات فقط، وأكو قسم خاص للمحجبات."
+    }
+   ]
+  },
+  "cta": {
+   "show": true,
+   "title": "خلي لمستنا تكون|جزء من *يومج المميز*",
+   "sub": "اتصلي هسه وثبتي موعدج",
+   "button": "اتصلي الآن",
+   "button2": "راسلينا على انستغرام"
+  },
+  "menuLink": "منيو الكافيه"
+ },
+ "menu": {
+  "title": "الباريستا",
+  "script": "Menu",
+  "latin": "TEBA ALARKWAZI CAFÉ",
+  "sub": "طيبة الاركوازي — جميع الأسعار *بالدينار العراقي*",
+  "heroImage": "menu/img/banner-hot.jpg",
+  "currency": "IQD",
+  "footerText": "طيبة الاركوازي — صالون وسبا للسيدات|بغداد – الدورة – شارع المصافي – قرب كلية الفارابي",
+  "ladies": "🎀 للسيدات فقط",
+  "sign": "Teba Alarkwazi Café",
+  "credit": "الصور للتوضيح · Photos: Unsplash",
+  "sections": [
+   {
+    "title": "المشروبات الساخنة",
+    "en": "Hot Drinks",
+    "short": "الساخنة",
+    "ghost": "HOT",
+    "banner": "menu/img/banner-hot.jpg",
+    "icon": "cup",
+    "layout": "grid",
+    "items": [
+     {
+      "name": "شاي",
+      "en": "Tea",
+      "price": 1000,
+      "image": "menu/img/tea.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "قهوة سادة",
+      "en": "Plain Coffee",
+      "price": 2000,
+      "image": "menu/img/coffee-plain.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "قهوة وسط",
+      "en": "Medium Sweet Coffee",
+      "price": 3000,
+      "image": "menu/img/coffee-medium.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "قهوة حلوة",
+      "en": "Sweet Coffee",
+      "price": 3000,
+      "image": "menu/img/coffee-sweet.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "قهوة شوكليت",
+      "en": "Chocolate Coffee",
+      "price": 3000,
+      "image": "menu/img/coffee-choc.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "نسكافيه",
+      "en": "Nescafé",
+      "price": 3000,
+      "image": "menu/img/nescafe.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "كابتشينو",
+      "en": "Cappuccino",
+      "price": 3000,
+      "image": "menu/img/cappuccino.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "هوت شوكليت بالنوتيلا",
+      "en": "Nutella Hot Chocolate",
+      "price": 4000,
+      "image": "menu/img/hotchoc.jpg",
+      "tag": "الأكثر طلباً",
+      "desc": "",
+      "chips": []
+     }
+    ]
+   },
+   {
+    "title": "العصائر الطبيعية والكوكتيلات",
+    "en": "Fresh Juices",
+    "short": "العصائر",
+    "ghost": "FRESH",
+    "banner": "menu/img/banner-juice.jpg",
+    "icon": "juice",
+    "layout": "grid",
+    "items": [
+     {
+      "name": "عصير موز",
+      "en": "Banana Juice",
+      "price": 3000,
+      "image": "menu/img/banana.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "عصير فراولة",
+      "en": "Strawberry Juice",
+      "price": 3000,
+      "image": "menu/img/strawberry.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "عصير ليمون",
+      "en": "Lemon Juice",
+      "price": 3000,
+      "image": "menu/img/lemon.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "عصير برتقال",
+      "en": "Orange Juice",
+      "price": 3000,
+      "image": "menu/img/orange.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "عصير برتقال وليمون",
+      "en": "Orange & Lemon",
+      "price": 3000,
+      "image": "menu/img/orange-lemon.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "موز وحليب",
+      "en": "Banana Milk",
+      "price": 3000,
+      "image": "menu/img/banana-milk.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "موز ونوتيلا",
+      "en": "Banana Nutella",
+      "price": 3000,
+      "image": "menu/img/banana-nutella.jpg",
+      "tag": "مميز",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "فراولة وحليب",
+      "en": "Strawberry Milk",
+      "price": 3000,
+      "image": "menu/img/strawberry-milk.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     }
+    ]
+   },
+   {
+    "title": "الموهيتو",
+    "en": "Mojito",
+    "short": "الموهيتو",
+    "ghost": "MOJITO",
+    "banner": "menu/img/banner-mojito.jpg",
+    "icon": "glass",
+    "layout": "grid",
+    "items": [
+     {
+      "name": "موهيتو فراولة",
+      "en": "Strawberry Mojito",
+      "price": 3000,
+      "image": "menu/img/mojito-strawberry.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "موهيتو توت",
+      "en": "Berry Mojito",
+      "price": 3000,
+      "image": "menu/img/mojito-berry.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "موهيتو بلو بيري",
+      "en": "Blueberry Mojito",
+      "price": 3000,
+      "image": "menu/img/mojito-blueberry.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "موهيتو أناناس",
+      "en": "Pineapple Mojito",
+      "price": 3000,
+      "image": "menu/img/mojito-pineapple.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "موهيتو بلو كوراساو",
+      "en": "Blue Curaçao Mojito",
+      "price": 3000,
+      "image": "menu/img/mojito-blue.jpg",
+      "tag": "مميز",
+      "desc": "",
+      "chips": []
+     }
+    ]
+   },
+   {
+    "title": "المشروبات الخاصة",
+    "en": "Signature",
+    "short": "الخاصة",
+    "ghost": "SIGNATURE",
+    "banner": "",
+    "icon": "star",
+    "layout": "featured",
+    "items": [
+     {
+      "name": "ميكس تايكر مكسيكي",
+      "en": "Mixed Tiger Mexican",
+      "price": 3000,
+      "image": "menu/img/tiger.jpg",
+      "tag": "SIGNATURE DRINK",
+      "desc": "",
+      "chips": []
+     }
+    ]
+   },
+   {
+    "title": "الفواكه",
+    "en": "Fruits",
+    "short": "الفواكه",
+    "ghost": "FRUITS",
+    "banner": "",
+    "icon": "fruit",
+    "layout": "wide",
+    "items": [
+     {
+      "name": "ماعون فواكه مشكلة",
+      "en": "Mixed Fruit Platter",
+      "price": 5000,
+      "image": "menu/img/fruit.jpg",
+      "tag": "",
+      "desc": "يتكون من خمسة أنواع من الفواكه الطازجة",
+      "chips": [
+       "موز",
+       "فراولة",
+       "أناناس",
+       "تفاح",
+       "برتقال"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "النراكيل",
+    "en": "Hookah",
+    "short": "النراكيل",
+    "ghost": "HOOKAH",
+    "banner": "menu/img/banner-hookah.jpg",
+    "icon": "hookah",
+    "layout": "grid",
+    "items": [
+     {
+      "name": "نركيلة إنكليزي",
+      "en": "English Hookah",
+      "price": 6000,
+      "image": "menu/img/hookah-english.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "نركيلة علكة ونعناع",
+      "en": "Gum & Mint",
+      "price": 6000,
+      "image": "menu/img/hookah-gum.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     },
+     {
+      "name": "نركيلة ليمون ونعناع",
+      "en": "Lemon & Mint",
+      "price": 6000,
+      "image": "menu/img/hookah-lemon.jpg",
+      "tag": "",
+      "desc": "",
+      "chips": []
+     }
+    ]
+   }
+  ]
+ }
+}

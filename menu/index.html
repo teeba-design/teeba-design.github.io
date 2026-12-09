@@ -183,6 +183,7 @@ body.ready .hero .r:nth-child(2){transition-delay:.1s}body.ready .hero .r:nth-ch
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   animation:goldShine 4.5s linear infinite}
 @media (prefers-reduced-motion:reduce){.mark,.mark::after{animation:none!important}}
+.noimg{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(217,183,124,.18),transparent 60%),linear-gradient(160deg,#2a1a22,#120b0f);color:rgba(217,183,124,.55)}.noimg svg{width:42%;max-width:110px}
 .mark{font-size:40px!important;padding:2px 20px!important;border-radius:14px!important}
 </style>
 </head>
@@ -231,92 +232,103 @@ body.ready .hero .r:nth-child(2){transition-delay:.1s}body.ready .hero .r:nth-ch
 <a class="top" id="top" href="#" aria-label="للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></a>
 
 <script>
-/* ===== المنيو: عدّل الأسعار والأسماء من هنا ===== */
-const MENU=[
- {id:'hot',no:'01',title:'المشروبات الساخنة',en:'Hot Drinks',ghost:'HOT',banner:'banner-hot',
-  icon:'<path d="M4 10h13v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/>',short:'الساخنة',
-  items:[['شاي','Tea',1000,'tea'],['قهوة سادة','Plain Coffee',2000,'coffee-plain'],['قهوة وسط','Medium Sweet Coffee',3000,'coffee-medium'],['قهوة حلوة','Sweet Coffee',3000,'coffee-sweet'],
-         ['قهوة شوكليت','Chocolate Coffee',3000,'coffee-choc'],['نسكافيه','Nescafé',3000,'nescafe'],['كابتشينو','Cappuccino',3000,'cappuccino'],['هوت شوكليت بالنوتيلا','Nutella Hot Chocolate',4000,'hotchoc','الأكثر طلباً']]},
- {id:'juice',no:'02',title:'العصائر الطبيعية والكوكتيلات',en:'Fresh Juices',ghost:'FRESH',banner:'banner-juice',
-  icon:'<path d="M6 7h12l-1.5 14h-9z"/><path d="M13 7l3-5"/><path d="M7 12h10"/>',short:'العصائر',
-  items:[['عصير موز','Banana Juice',3000,'banana'],['عصير فراولة','Strawberry Juice',3000,'strawberry'],['عصير ليمون','Lemon Juice',3000,'lemon'],['عصير برتقال','Orange Juice',3000,'orange'],
-         ['عصير برتقال وليمون','Orange & Lemon',3000,'orange-lemon'],['موز وحليب','Banana Milk',3000,'banana-milk'],['موز ونوتيلا','Banana Nutella',3000,'banana-nutella','مميز'],['فراولة وحليب','Strawberry Milk',3000,'strawberry-milk']]},
- {id:'mojito',no:'03',title:'الموهيتو',en:'Mojito',ghost:'MOJITO',banner:'banner-mojito',
-  icon:'<path d="M7 4h10l-1 17H8z"/><circle cx="11" cy="14" r="1"/><circle cx="13.5" cy="10" r=".8"/><path d="M14 4l2-3"/>',short:'الموهيتو',
-  items:[['موهيتو فراولة','Strawberry Mojito',3000,'mojito-strawberry'],['موهيتو توت','Berry Mojito',3000,'mojito-berry'],['موهيتو بلو بيري','Blueberry Mojito',3000,'mojito-blueberry'],['موهيتو أناناس','Pineapple Mojito',3000,'mojito-pineapple'],['موهيتو بلو كوراساو','Blue Curaçao Mojito',3000,'mojito-blue','مميز']]},
- {id:'special',no:'04',title:'المشروبات الخاصة',en:'Signature',ghost:'SIGNATURE',type:'sig',
-  icon:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',short:'الخاصة',
-  items:[['ميكس تايكر مكسيكي','Mixed Tiger Mexican',3000,'tiger']]},
- {id:'fruit',no:'05',title:'الفواكه',en:'Fruits',ghost:'FRUITS',type:'fruit',
-  icon:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><circle cx="8" cy="9" r="2.2"/><circle cx="13" cy="8" r="2.6"/><circle cx="17" cy="9.5" r="1.8"/>',short:'الفواكه',
-  items:[['ماعون فواكه مشكلة','Mixed Fruit Platter',5000,'fruit']]},
- {id:'hookah',no:'06',title:'النراكيل',en:'Hookah',ghost:'HOOKAH',banner:'banner-hookah',
-  icon:'<path d="M10 3h4M12 3v6M9 9h6l-1 3h-4z"/><path d="M12 12v2M8 22a4 4 0 0 1 8 0z"/><path d="M15 15c3 0 5 1 5 4"/>',short:'النراكيل',
-  items:[['نركيلة إنكليزي','English Hookah',6000,'hookah-english'],['نركيلة علكة ونعناع','Gum & Mint',6000,'hookah-gum'],['نركيلة ليمون ونعناع','Lemon & Mint',6000,'hookah-lemon']]}
-];
-const FRUITS=[['موز','#ffe066'],['فراولة','#ff3d5a'],['أناناس','#ffc233'],['تفاح','#e53935'],['برتقال','#ff8a1f']];
-
+/* المنيو يُبنى من ../content.json — التعديل من لوحة التحكم /admin */
 (function(){
-  const fmt=n=>n.toLocaleString('en-US');
-  const price=n=>`${fmt(n)}<i>IQD</i>`;
-  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const chips=document.getElementById('chips'),root=document.getElementById('menu');
-  let h='',c='';
-  MENU.forEach((s,si)=>{
-    c+=`<a class="chip${si?'':' on'}" href="#${s.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${s.icon}</svg>${s.short}</a>`;
-    h+=`<section class="sec" id="${s.id}">`;
-    if(s.banner) h+=`<div class="banner reveal"><img src="img/${s.banner}.jpg" alt="" loading="lazy"><span class="ghost">${s.ghost}</span><div><span class="no">${s.no}</span><h2>${s.title}</h2><span class="en">${s.en}</span></div></div>`;
-    else h+=`<div class="banner reveal" style="aspect-ratio:auto;min-height:0;padding:6px 6px 4px;border:0;background:none"><div><span class="no">${s.no}</span><h2>${s.title}</h2><span class="en">${s.en}</span></div></div>`;
-    if(s.type==='sig'){const it=s.items[0];
-      h+=`<div class="sig reveal"><div class="in" data-s="${si}" data-i="0"><img src="img/${it[3]}.jpg" alt="${it[0]}" loading="lazy"><span class="badge">SIGNATURE DRINK</span><h3>${it[0]}</h3><div class="en">${esc(it[1])}</div><div class="p">${price(it[2])}</div></div></div>`;
-    }else if(s.type==='fruit'){const it=s.items[0];
-      h+=`<div class="grid"><button class="card wide fruit reveal" data-s="${si}" data-i="0" style="aspect-ratio:4/4.2"><img src="img/${it[3]}.jpg" alt="${it[0]}" loading="lazy"><span class="price">${price(it[2])}</span><h3>${it[0]}</h3><div class="en">${esc(it[1])}</div><p>يتكون من خمسة أنواع من الفواكه الطازجة</p><div class="chips">${FRUITS.map(f=>`<span><i style="background:${f[1]}"></i>${f[0]}</span>`).join('')}</div></button></div>`;
-    }else{
-      h+='<div class="grid">';
-      s.items.forEach((it,ii)=>{const wide=(ii===s.items.length-1&&s.items.length%2===1)?' wide':'';
-        h+=`<button class="card reveal${wide}" data-s="${si}" data-i="${ii}"><img src="img/${it[3]}.jpg" alt="${it[0]}" loading="lazy">${it[4]?`<span class="tag">${it[4]}</span>`:''}<span class="price">${price(it[2])}</span><h3>${it[0]}</h3><div class="en">${esc(it[1])}</div></button>`});
-      h+='</div>';
-    }
-    h+='</section>';
-  });
-  chips.innerHTML=c;root.innerHTML=h;
-  document.querySelectorAll('.card img,.sig img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ok');else im.addEventListener('load',()=>im.classList.add('ok'))});
-
-  // intro
+  const ICONS={
+    cup:'<path d="M4 10h13v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/>',
+    juice:'<path d="M6 7h12l-1.5 14h-9z"/><path d="M13 7l3-5"/><path d="M7 12h10"/>',
+    glass:'<path d="M7 4h10l-1 17H8z"/><circle cx="11" cy="14" r="1"/><circle cx="13.5" cy="10" r=".8"/><path d="M14 4l2-3"/>',
+    star:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+    fruit:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><circle cx="8" cy="9" r="2.2"/><circle cx="13" cy="8" r="2.6"/><circle cx="17" cy="9.5" r="1.8"/>',
+    hookah:'<path d="M10 3h4M12 3v6M9 9h6l-1 3h-4z"/><path d="M12 12v2M8 22a4 4 0 0 1 8 0z"/><path d="M15 15c3 0 5 1 5 4"/>',
+    cake:'<path d="M4 21h16v-8H4z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0"/><path d="M12 13V9M12 6v.01"/>',
+    food:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3v3M8 4l1 2M16 4l-1 2"/>',
+    ice:'<path d="M8 10a4 4 0 1 1 8 0z"/><path d="M8 10l4 11 4-11"/>'
+  };
+  const FC={'موز':'#ffe066','فراولة':'#ff3d5a','أناناس':'#ffc233','تفاح':'#e53935','برتقال':'#ff8a1f','كيوي':'#8bc34a','عنب':'#7b3fa0','رمان':'#c2185b','بطيخ':'#ff5252','مانجو':'#ffb300'};
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const url=p=>!p?'':(/^(https?:|data:|blob:)/.test(p)?p:'../'+p);
+  const tel=ph=>{const d=String(ph||'').replace(/\D/g,'');return 'tel:+964'+d.replace(/^0/,'').replace(/^964/,'')};
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const intro=document.getElementById('intro');let started=false;
-  const start=()=>{if(started)return;started=true;document.body.classList.add('ready')};
-  requestAnimationFrame(()=>requestAnimationFrame(start));
+  let M,CUR='IQD';
+  const fmt=n=>{const x=Number(String(n).replace(/[^\d.]/g,''));return isNaN(x)||String(n).trim()===''?esc(n):x.toLocaleString('en-US')};
+  const price=n=>`${fmt(n)}<i>${esc(CUR)}</i>`;
 
-  // reveal + stagger
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>{const p=el.parentElement;if(p.classList.contains('grid')){el.style.transitionDelay=([...p.children].indexOf(el)%2*.08)+'s'}io.observe(el)});
+  (()=>{if(/[?&]preview=1/.test(location.search)){const d=localStorage.getItem('tba-preview');if(d){const b=document.createElement('div');b.textContent='وضع المعاينة — التعديلات مو منشورة';b.style.cssText='position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#d9b77c;color:#1a1014;font:600 13px Tajawal,sans-serif;padding:8px 16px;border-radius:30px;pointer-events:none';document.body.append(b);return Promise.resolve(JSON.parse(d))}}return fetch('../content.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())})().then(C=>{M=C.menu;C.site&&build(C)}).catch(e=>{console.error(e);document.getElementById('menu').innerHTML='<p style="text-align:center;padding:60px 20px;color:#a8959d">تعذر تحميل المنيو، حدّثي الصفحة.</p>'});
 
-  // detail sheet
-  const sh=document.getElementById('sheet'),simg=sh.querySelector('.ph img');
-  const open=(si,ii)=>{const s=MENU[si],it=s.items[ii];
-    simg.src=`img/${it[3]}.jpg`;simg.alt=it[0];
-    sh.querySelector('.cat').textContent=s.no+' — '+s.en;
-    sh.querySelector('h3').textContent=it[0];
-    sh.querySelector('.en').textContent=it[1];
-    sh.querySelector('.p').innerHTML=price(it[2]);
-    sh.classList.add('on');sh.setAttribute('aria-hidden','false');document.body.classList.add('lock')};
-  const close=()=>{sh.classList.remove('on');sh.setAttribute('aria-hidden','true');document.body.classList.remove('lock')};
-  root.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)open(+t.dataset.s,+t.dataset.i)});
-  sh.querySelector('.bd').onclick=close;sh.querySelector('.x').onclick=close;
-  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  let y0=null;const pn=sh.querySelector('.panel');
-  pn.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
-  pn.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>80)close();y0=null});
+  function build(C){
+    const K=C.site.contact;CUR=M.currency||'IQD';
+    // hero
+    const hb=document.querySelector('.hero-bg img');hb.src=url(M.heroImage);
+    document.querySelector('.mark').textContent=C.site.brand.logo||'TA';
+    document.querySelector('.brand-en').textContent=M.latin;
+    document.querySelector('.hero h1').textContent=M.title;
+    document.querySelector('.hero .script').textContent=M.script;
+    document.querySelector('.hero .sub').innerHTML=esc(M.sub).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+    // footer
+    const f=document.querySelector('.foot');
+    f.querySelector('.ladies').textContent=M.ladies;
+    f.querySelector('p').innerHTML=esc(M.footerText).replace(/\|/g,'<br>');
+    const bt=f.querySelectorAll('.btns a');bt[1].href='https://www.instagram.com/'+encodeURIComponent(K.instagram)+'/';bt[2].href=tel(K.phone);
+    f.querySelector('.sign').textContent=M.sign;f.querySelector('small').textContent=M.credit||'';
 
-  // scroll spy
-  const ch=[...chips.children],secs=MENU.map(s=>document.getElementById(s.id));
-  const spy=()=>{let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
-    ch.forEach((x,i)=>x.classList.toggle('on',i===cur));
-    const a=ch[cur],tg=a.offsetLeft-(chips.clientWidth-a.clientWidth)/2;
-    if(Math.abs(chips.scrollLeft-tg)>4)chips.scrollTo({left:tg,behavior:'smooth'});
-    document.getElementById('top').classList.toggle('on',scrollY>700)};
-  let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{spy();tk=false})}},{passive:true});spy();
+    const chips=document.getElementById('chips'),root=document.getElementById('menu');
+    let h='',c='';
+    M.sections.forEach((s,si)=>{
+      if((s.items||[]).length&&!(s.items||[]).some(x=>!x.off))return;
+      const id='s'+si,no=String(si+1).padStart(2,'0');
+      c+=`<a class="chip${si?'':' on'}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${ICONS[s.icon]||ICONS.star}</svg>${esc(s.short||s.title)}</a>`;
+      h+=`<section class="sec" id="${id}">`;
+      const ttl=`<div><span class="no">${no}</span><h2>${esc(s.title)}</h2><span class="en">${esc(s.en)}</span></div>`;
+      h+=s.banner?`<div class="banner reveal"><img src="${esc(url(s.banner))}" alt="" loading="lazy"><span class="ghost">${esc(s.ghost)}</span>${ttl}</div>`
+                 :`<div class="banner reveal" style="aspect-ratio:auto;min-height:0;padding:6px 6px 4px;border:0;background:none">${ttl}</div>`;
+      const vis=(s.items||[]).map((it,ii)=>[it,ii]).filter(([it])=>!it.off);
+      const pic=it=>it.image?`<img src="${esc(url(it.image))}" alt="${esc(it.name)}" loading="lazy">`:`<div class="noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">${ICONS[s.icon]||ICONS.star}</svg></div>`;
+      if(s.layout==='featured'){
+        vis.forEach(([it,ii])=>{h+=`<div class="sig reveal" style="margin-bottom:14px"><div class="in" data-s="${si}" data-i="${ii}">${pic(it)}${it.tag?`<span class="badge">${esc(it.tag)}</span>`:''}<h3>${esc(it.name)}</h3><div class="en">${esc(it.en)}</div><div class="p">${price(it.price)}</div></div></div>`});
+      }else{
+        h+='<div class="grid">';
+        vis.forEach(([it,ii],vi)=>{
+          const wide=s.layout==='wide'||(vi===vis.length-1&&vis.length%2===1);
+          const extra=(it.desc?`<p>${esc(it.desc)}</p>`:'')+((it.chips&&it.chips.length)?`<div class="chips">${it.chips.map(x=>`<span><i style="background:${FC[x]||'#d9b77c'}"></i>${esc(x)}</span>`).join('')}</div>`:'');
+          h+=`<button class="card reveal${wide?' wide':''}${extra?' fruit':''}" data-s="${si}" data-i="${ii}"${extra&&s.layout==='wide'?' style="aspect-ratio:4/4.2"':''}>${pic(it)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:''}<span class="price">${price(it.price)}</span><h3>${esc(it.name)}</h3><div class="en">${esc(it.en)}</div>${extra}</button>`});
+        h+='</div>';
+      }
+      h+='</section>';
+    });
+    chips.innerHTML=c;root.innerHTML=h;
+    document.querySelectorAll('.card img,.sig img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ok');else{im.addEventListener('load',()=>im.classList.add('ok'));im.addEventListener('error',()=>im.classList.add('ok'))}});
+    init(chips,root);
+  }
+
+  function init(chips,root){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>{const p=el.parentElement;if(p.classList.contains('grid')){el.style.transitionDelay=([...p.children].indexOf(el)%2*.08)+'s'}io.observe(el)});
+    // detail sheet
+    const sh=document.getElementById('sheet'),simg=sh.querySelector('.ph img');
+    const open=(si,ii)=>{const s=M.sections[si],it=s.items[ii];
+      simg.src=url(it.image)||url(M.heroImage);simg.alt=it.name;
+      sh.querySelector('.cat').textContent=String(si+1).padStart(2,'0')+' — '+(s.en||s.title);
+      sh.querySelector('h3').textContent=it.name;sh.querySelector('.en').textContent=it.en||'';
+      sh.querySelector('.p').innerHTML=price(it.price);
+      sh.classList.add('on');sh.setAttribute('aria-hidden','false');document.body.classList.add('lock')};
+    const close=()=>{sh.classList.remove('on');sh.setAttribute('aria-hidden','true');document.body.classList.remove('lock')};
+    root.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)open(+t.dataset.s,+t.dataset.i)});
+    sh.querySelector('.bd').onclick=close;sh.querySelector('.x').onclick=close;
+    addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+    let y0=null;const pn=sh.querySelector('.panel');
+    pn.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+    pn.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>80)close();y0=null});
+    // scroll spy
+    const ch=[...chips.children],secs=M.sections.map((s,i)=>document.getElementById('s'+i)).filter(Boolean);
+    const spy=()=>{if(!ch.length)return;let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+      ch.forEach((x,i)=>x.classList.toggle('on',i===cur));
+      const a=ch[cur],tg=a.offsetLeft-(chips.clientWidth-a.clientWidth)/2;
+      if(Math.abs(chips.scrollLeft-tg)>4)chips.scrollTo({left:tg,behavior:'smooth'});
+      document.getElementById('top').classList.toggle('on',scrollY>700)};
+    let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{spy();tk=false})}},{passive:true});spy();
+  }
 
   // bokeh
   if(reduce)return;

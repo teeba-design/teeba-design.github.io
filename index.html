@@ -304,6 +304,7 @@ footer svg{width:18px;height:18px}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   animation:goldShine 4.5s linear infinite}
 @media (prefers-reduced-motion:reduce){.brand .ta,.brand .ta::after{animation:none!important}}
+.about h3 em,.cta h2 em{font-style:normal;color:var(--rose)}
 </style>
 </head>
 <body class="intro-on">
@@ -647,6 +648,7 @@ footer svg{width:18px;height:18px}
 
 <div class="lb" id="lb"><button aria-label="إغلاق">×</button><img alt=""></div>
 
+<script src="assets/render-site.js"></script>
 <script>
 (function(){
   const intro=document.getElementById('intro');
@@ -671,8 +673,10 @@ footer svg{width:18px;height:18px}
     setTimeout(finish,3700);
   })();
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  requestAnimationFrame(()=>requestAnimationFrame(start));
+  const boot=()=>{init();init2();requestAnimationFrame(()=>requestAnimationFrame(start))};
+  (window.loadContent?loadContent():Promise.reject('no renderer')).then(C=>{try{renderSite(C)}catch(e){console.error('render',e)}}).catch(e=>console.warn('content',e)).finally(boot);
 
+  function init(){
   // nav
   const nav=document.getElementById('nav');
   const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
@@ -684,6 +688,7 @@ footer svg{width:18px;height:18px}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%3)*.1)+'s';io.observe(el)});
 
+  }
   // counters
   let counted=false;
   function countUp(){if(counted)return;counted=true;
@@ -693,6 +698,7 @@ footer svg{width:18px;height:18px}
       const step=t=>{const p=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};
       requestAnimationFrame(step)})}
 
+  function init2(){
   // tabs
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
@@ -709,7 +715,9 @@ footer svg{width:18px;height:18px}
   const hi=document.querySelector('.hero-img');
   addEventListener('scroll',()=>{if(scrollY<innerHeight)hi.style.transform='translateY('+scrollY*.25+'px)'},{passive:true});
 
-  document.getElementById('yr').textContent=new Date().getFullYear();
+  const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
+  }
+  
 })();
 </script>
 </body>
