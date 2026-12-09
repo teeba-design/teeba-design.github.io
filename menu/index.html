@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو الكافيه | Teba Alarkwazi Café</title>
+<meta name="description" content="منيو مشروبات طيبة الاركوازي كافيه — مشروبات ساخنة، عصائر، موهيتو، فواكه ونراكيل.">
+<meta property="og:title" content="Teba Alarkwazi Café — المنيو">
+<meta property="og:image" content="../img/owner.jpg">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="../img/owner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0709;--ink2:#150c11;--card:rgba(30,17,24,.72);
+  --rose:#ff3d8b;--rose2:#ff7eb3;--blush:#ffc6dc;--gold:#d9b77c;--gold2:#f3d9a4;--cream:#f6ece6;--mute:#a8959d;
+  --line:rgba(255,198,220,.12);
+  --display:'El Messiri',serif;--body:'Tajawal',system-ui,sans-serif;--latin:'Playfair Display',serif;--script:'Great Vibes',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--ink);color:var(--cream);font-family:var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+.app{position:relative;z-index:1;max-width:560px;margin-inline:auto;padding-bottom:40px}
+@media (min-width:700px){.app{border-inline:1px solid var(--line);background:rgba(11,7,9,.35);box-shadow:0 0 120px rgba(255,61,139,.08)}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#intro.done{opacity:0;visibility:hidden}
+.intro-in{text-align:center;position:relative}
+.steam{position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:90px;height:80px;overflow:visible}
+.steam path{fill:none;stroke:rgba(255,198,220,.55);stroke-width:2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:steam 2.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.4s}.steam path:nth-child(3){animation-delay:.8s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:1}100%{stroke-dashoffset:-60;opacity:0}}
+.neon{font-family:var(--latin);font-size:96px;line-height:1;color:#fff;letter-spacing:.06em;
+  text-shadow:0 0 6px #fff,0 0 16px var(--rose),0 0 40px var(--rose),0 0 80px var(--rose);animation:flicker 1.8s linear both}
+.intro-cafe{font-family:var(--script);font-size:46px;color:var(--gold2);margin-top:-6px;opacity:0;animation:fadeup .9s .8s forwards}
+@keyframes flicker{0%,8%,12%,20%,24%{opacity:.08}10%,22%,30%,100%{opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;padding:70px 26px 40px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -30% auto;height:420px;background:radial-gradient(closest-side,rgba(255,61,139,.32),transparent);filter:blur(10px);z-index:-1}
+.mark{display:inline-block;font-family:var(--latin);font-size:30px;color:#fff;border:1.5px solid rgba(255,61,139,.85);border-radius:12px;padding:2px 14px;
+  text-shadow:0 0 10px var(--rose),0 0 24px var(--rose);box-shadow:0 0 18px rgba(255,61,139,.45),inset 0 0 12px rgba(255,61,139,.3)}
+.brand-en{margin-top:22px;font-family:var(--latin);letter-spacing:.42em;font-size:11px;color:var(--gold)}
+.hero h1{font-family:var(--display);font-size:58px;line-height:1.1;margin-top:8px;font-weight:700}
+.hero .script{font-family:var(--script);font-size:64px;line-height:.8;color:var(--rose2);text-shadow:0 0 22px rgba(255,61,139,.55);display:block;margin-top:2px}
+.hero .sub{margin-top:18px;color:var(--mute);font-size:14px}
+.hero .sub b{color:var(--gold2);font-weight:500}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:22px;color:var(--gold)}
+.divider::before,.divider::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.r{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s cubic-bezier(.19,1,.22,1)}
+body.ready .hero .r{opacity:1;transform:none}
+body.ready .hero .r:nth-child(2){transition-delay:.1s}body.ready .hero .r:nth-child(3){transition-delay:.2s}body.ready .hero .r:nth-child(4){transition-delay:.3s}body.ready .hero .r:nth-child(5){transition-delay:.4s}body.ready .hero .r:nth-child(6){transition-delay:.5s}
+
+/* category nav */
+.cats{position:sticky;top:0;z-index:30;padding:12px 0;background:linear-gradient(var(--ink) 70%,rgba(11,7,9,0));}
+.cats .scroller{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.cats .scroller::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:center;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute);font-size:14px;white-space:nowrap;transition:all .35s}
+.chip svg{width:17px;height:17px}
+.chip.on{color:#fff;border-color:var(--rose);background:rgba(255,61,139,.16);box-shadow:0 0 20px rgba(255,61,139,.35)}
+
+/* sections */
+.sec{position:relative;padding:46px 20px 12px;scroll-margin-top:62px}
+.sec-head{position:relative;display:flex;align-items:center;gap:16px;margin-bottom:22px;min-height:110px}
+.ghost{position:absolute;inset-inline-end:-8px;top:-8px;font-family:var(--latin);font-weight:700;font-size:78px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,198,220,.09);letter-spacing:.02em;pointer-events:none;white-space:nowrap;direction:ltr}
+.art{flex:none;width:96px;height:110px}
+.art svg{width:100%;height:100%;overflow:visible}
+.sec-head .t{position:relative}
+.sec-head .no{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:13px;letter-spacing:.12em}
+.sec-head h2{font-family:var(--display);font-size:30px;line-height:1.2;font-weight:700}
+.sec-head .en{font-family:var(--latin);font-style:italic;color:var(--rose2);font-size:15px}
+
+.list{border-radius:22px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);padding:6px 18px;position:relative;overflow:hidden}
+.list::before{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(150deg,rgba(255,61,139,.55),transparent 35%,transparent 70%,rgba(217,183,124,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.item{display:flex;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px dashed rgba(255,198,220,.1)}
+.item:last-child{border-bottom:0}
+.item .n{font-size:17px;font-weight:500;line-height:1.35}
+.item .n small{display:block;font-family:var(--latin);font-style:italic;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px;direction:ltr;text-align:right}
+.item .d{flex:1;border-bottom:1px dotted rgba(217,183,124,.35);transform:translateY(-6px);min-width:16px}
+.item .p{font-family:var(--latin);font-size:19px;color:var(--gold2);white-space:nowrap;direction:ltr}
+.item .p i{font-family:var(--body);font-style:normal;font-size:11px;color:var(--mute);margin-left:3px}
+.item.star .n::before{content:"★";color:var(--rose);font-size:12px;margin-inline-end:6px;text-shadow:0 0 8px var(--rose)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.19,1,.22,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* signature */
+.sig{position:relative;border-radius:26px;padding:28px 24px;overflow:hidden;isolation:isolate;text-align:center;border:1px solid rgba(255,61,139,.35)}
+.sig::before{content:"";position:absolute;inset:-40%;z-index:-2;background:conic-gradient(from 0deg,#ff3d8b,#7a1d4a,#d9b77c,#ff7a3d,#ff3d8b);animation:spin 9s linear infinite;opacity:.55;filter:blur(30px)}
+.sig::after{content:"";position:absolute;inset:1px;border-radius:25px;z-index:-1;background:rgba(14,8,11,.86)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.sig .badge{display:inline-block;font-family:var(--latin);letter-spacing:.3em;font-size:10px;color:var(--gold2);border:1px solid rgba(217,183,124,.5);border-radius:999px;padding:5px 14px}
+.sig h3{font-family:var(--display);font-size:30px;margin-top:14px;line-height:1.25}
+.sig .en{font-family:var(--script);font-size:34px;color:var(--rose2);line-height:1.1}
+.sig .price{margin-top:14px;font-family:var(--latin);font-size:40px;color:#fff;text-shadow:0 0 24px rgba(255,61,139,.6)}
+.sig .price i{font-family:var(--body);font-style:normal;font-size:14px;color:var(--mute)}
+
+/* fruit */
+.fruit{text-align:center;padding:26px 20px}
+.fruit h3{font-family:var(--display);font-size:24px}
+.fruit .en{font-family:var(--latin);font-style:italic;color:var(--mute);font-size:13px}
+.fruit .price{font-family:var(--latin);font-size:34px;color:var(--gold2);margin:10px 0 6px}
+.fruit .price i{font-family:var(--body);font-style:normal;font-size:13px;color:var(--mute)}
+.fruit p{color:var(--mute);font-size:14px;margin-bottom:16px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fchips span{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;background:rgba(255,255,255,.03)}
+.fchips span i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 10px currentColor}
+
+/* svg anim */
+.steamA path{fill:none;stroke:var(--blush);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:40;stroke-dashoffset:40;animation:steam 2.6s ease-in-out infinite;opacity:.8}
+.steamA path:nth-child(2){animation-delay:.5s}.steamA path:nth-child(3){animation-delay:1s}
+.bub{animation:bub 2.8s ease-in infinite;opacity:0}
+.bub:nth-child(2){animation-delay:.7s}.bub:nth-child(3){animation-delay:1.4s}.bub:nth-child(4){animation-delay:2.1s}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}
+.wave{animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-14px)}}
+.smoke path{fill:none;stroke:rgba(246,236,230,.5);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:50;stroke-dashoffset:50;animation:steam 3.4s ease-in-out infinite}
+.smoke path:nth-child(2){animation-delay:1.1s}
+.twinkle{animation:tw 2s ease-in-out infinite}
+.twinkle:nth-of-type(2){animation-delay:.6s}.twinkle:nth-of-type(3){animation-delay:1.2s}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.twinkle{transform-box:fill-box;transform-origin:center}
+
+/* footer */
+.foot{margin:46px 20px 0;text-align:center;padding:30px 20px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.ladies{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;color:#fff;padding:8px 22px;border-radius:999px;background:rgba(255,61,139,.14);border:1px solid rgba(255,61,139,.45);box-shadow:0 0 22px rgba(255,61,139,.25)}
+.foot p{color:var(--mute);font-size:13.5px;margin:14px 0 20px;line-height:1.8}
+.foot .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.foot .btns a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:14px;border:1px solid var(--line);transition:.3s}
+.foot .btns a:hover{border-color:var(--gold);color:var(--gold)}
+.foot .btns a.main{background:linear-gradient(135deg,var(--rose),#c2185b);border-color:transparent;color:#fff}
+.foot svg{width:16px;height:16px}
+.sign{margin-top:26px;font-family:var(--script);font-size:30px;color:var(--gold)}
+.top{position:fixed;bottom:18px;left:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(20,12,16,.85);border:1px solid var(--line);color:var(--blush);opacity:0;transform:translateY(10px);transition:.4s;backdrop-filter:blur(8px)}
+.top.on{opacity:1;transform:none}
+.top svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <svg class="steam" viewBox="0 0 90 80"><path d="M25 78c-10-14 10-22 0-36s8-22 0-38"/><path d="M45 78c-10-14 10-22 0-36s8-22 0-38"/><path d="M65 78c-10-14 10-22 0-36s8-22 0-38"/></svg>
+    <div class="neon">TA</div>
+    <div class="intro-cafe">Café</div>
+  </div>
+</div>
+
+<main class="app">
+
+  <header class="hero">
+    <div class="r"><span class="mark">TA</span></div>
+    <div class="brand-en r">TEBA ALARKWAZI CAFÉ</div>
+    <h1 class="r">الباريستا</h1>
+    <span class="script r">Menu</span>
+    <div class="divider r">✦</div>
+    <p class="sub r">طيبة الاركوازي — جميع الأسعار <b>بالدينار العراقي</b></p>
+  </header>
+
+  <nav class="cats" aria-label="الأقسام">
+    <div class="scroller" id="chips">
+      <a class="chip on" href="#hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10h13v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg>الساخنة</a>
+      <a class="chip" href="#juice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1.5 14h-9z"/><path d="M13 7l3-5"/><path d="M7 12h10"/></svg>العصائر</a>
+      <a class="chip" href="#mojito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h10l-1 17H8z"/><circle cx="11" cy="14" r="1"/><circle cx="13.5" cy="10" r=".8"/><path d="M14 4l2-3"/></svg>الموهيتو</a>
+      <a class="chip" href="#special"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>الخاصة</a>
+      <a class="chip" href="#fruit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18a9 9 0 0 1-18 0z"/><circle cx="8" cy="9" r="2.2"/><circle cx="13" cy="8" r="2.6"/><circle cx="17" cy="9.5" r="1.8"/></svg>الفواكه</a>
+      <a class="chip" href="#hookah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3h4M12 3v6M9 9h6l-1 3h-4z"/><path d="M12 12v2M8 22a4 4 0 0 1 8 0z"/><path d="M15 15c3 0 5 1 5 4"/></svg>النراكيل</a>
+    </div>
+  </nav>
+
+  <!-- HOT -->
+  <section class="sec" id="hot">
+    <div class="sec-head reveal">
+      <span class="ghost">HOT</span>
+      <div class="art"><svg viewBox="0 0 96 110">
+        <g class="steamA"><path d="M36 40c-6-8 6-12 0-20s4-12 0-18"/><path d="M50 40c-6-8 6-12 0-20s4-12 0-18"/><path d="M64 40c-6-8 6-12 0-20s4-12 0-18"/></g>
+        <path d="M22 50h56v14a24 24 0 0 1-24 24h-8a24 24 0 0 1-24-24z" fill="rgba(255,61,139,.08)" stroke="#d9b77c" stroke-width="1.6"/>
+        <path d="M78 55h5a9 9 0 0 1 0 18h-7" fill="none" stroke="#d9b77c" stroke-width="1.6"/>
+        <ellipse cx="50" cy="50" rx="28" ry="4" fill="#5a2a1a" stroke="#d9b77c" stroke-width="1.2"/>
+        <path d="M10 96h80" stroke="#ff7eb3" stroke-width="1.6" stroke-linecap="round"/>
+      </svg></div>
+      <div class="t"><span class="no">01</span><h2>المشروبات الساخنة</h2><span class="en">Hot Drinks</span></div>
+    </div>
+    <div class="list reveal">
+      <div class="item"><span class="n">شاي<small>Tea</small></span><i class="d"></i><span class="p">1,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">قهوة سادة<small>Plain Coffee</small></span><i class="d"></i><span class="p">2,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">قهوة وسط<small>Medium Sweet Coffee</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">قهوة حلوة<small>Sweet Coffee</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">قهوة شوكليت<small>Chocolate Coffee</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">نسكافيه<small>Nescafé</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">كابتشينو<small>Cappuccino</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item star"><span class="n">هوت شوكليت بالنوتيلا<small>Nutella Hot Chocolate</small></span><i class="d"></i><span class="p">4,000<i>IQD</i></span></div>
+    </div>
+  </section>
+
+  <!-- JUICE -->
+  <section class="sec" id="juice">
+    <div class="sec-head reveal">
+      <span class="ghost">FRESH</span>
+      <div class="art"><svg viewBox="0 0 96 110">
+        <defs><clipPath id="gl"><path d="M26 30h44l-6 70H32z"/></clipPath>
+          <linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs>
+        <g clip-path="url(#gl)"><path class="wave" d="M10 52q8-5 16 0t16 0 16 0 16 0 16 0 16 0V110H10z" fill="url(#jg)" opacity=".85"/></g>
+        <path d="M26 30h44l-6 70H32z" fill="none" stroke="#d9b77c" stroke-width="1.6"/>
+        <path d="M54 40l12-34" stroke="#ff7eb3" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="72" cy="30" r="9" fill="none" stroke="#f3d9a4" stroke-width="1.4"/><path d="M72 21v18M63 30h18M66 24l12 12M78 24 66 36" stroke="#f3d9a4" stroke-width=".8"/>
+      </svg></div>
+      <div class="t"><span class="no">02</span><h2>العصائر الطبيعية<br>والكوكتيلات</h2><span class="en">Fresh Juices &amp; Cocktails</span></div>
+    </div>
+    <div class="list reveal">
+      <div class="item"><span class="n">عصير موز<small>Banana Juice</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">عصير فراولة<small>Strawberry Juice</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">عصير ليمون<small>Lemon Juice</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">عصير برتقال<small>Orange Juice</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">عصير برتقال وليمون<small>Orange &amp; Lemon</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">موز وحليب<small>Banana Milk</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item star"><span class="n">موز ونوتيلا<small>Banana Nutella</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">فراولة وحليب<small>Strawberry Milk</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+    </div>
+  </section>
+
+  <!-- MOJITO -->
+  <section class="sec" id="mojito">
+    <div class="sec-head reveal">
+      <span class="ghost">MOJITO</span>
+      <div class="art"><svg viewBox="0 0 96 110">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dd6ff" stop-opacity=".25"/><stop offset="1" stop-color="#2a6bff" stop-opacity=".6"/></linearGradient></defs>
+        <path d="M28 22h40l-4 80H32z" fill="url(#mg)" stroke="#d9b77c" stroke-width="1.6"/>
+        <g fill="#fff"><circle class="bub" cx="40" cy="92" r="2"/><circle class="bub" cx="52" cy="95" r="1.6"/><circle class="bub" cx="58" cy="90" r="2.2"/><circle class="bub" cx="46" cy="97" r="1.4"/></g>
+        <path d="M38 60l8-8 8 8-8 8z" fill="#7ddc6a" opacity=".8"/><path d="M50 72l7-6 6 7-7 6z" fill="#7ddc6a" opacity=".7"/>
+        <path d="M60 30l10-26" stroke="#ff7eb3" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 24a12 12 0 0 1 22 0z" fill="#b8e04a" stroke="#f3d9a4" stroke-width="1"/>
+      </svg></div>
+      <div class="t"><span class="no">03</span><h2>الموهيتو</h2><span class="en">Mojito</span></div>
+    </div>
+    <div class="list reveal">
+      <div class="item"><span class="n">موهيتو فراولة<small>Strawberry Mojito</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">موهيتو توت<small>Berry Mojito</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">موهيتو بلو بيري<small>Blueberry Mojito</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">موهيتو أناناس<small>Pineapple Mojito</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+      <div class="item star"><span class="n">موهيتو بلو كوراساو<small>Blue Curaçao Mojito</small></span><i class="d"></i><span class="p">3,000<i>IQD</i></span></div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE -->
+  <section class="sec" id="special">
+    <div class="sec-head reveal">
+      <span class="ghost">SIGNATURE</span>
+      <div class="art"><svg viewBox="0 0 96 110">
+        <path d="M20 26h56L52 60v30h14M52 90H38" fill="none" stroke="#d9b77c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 32h42L52 52H44z" fill="#ff7a3d" opacity=".75"/>
+        <path d="M29 32h20L44 40z" fill="#1a0a10" opacity=".55"/><path d="M52 34l10 0-6 6z" fill="#1a0a10" opacity=".55"/>
+        <g fill="#f3d9a4"><path class="twinkle" d="M80 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="twinkle" d="M14 14l1.5 3.5 3.5 1.5-3.5 1.5L14 24l-1.5-3.5L9 19l3.5-1.5z"/><path class="twinkle" d="M84 50l1.2 2.8 2.8 1.2-2.8 1.2L84 58l-1.2-2.8L80 54l2.8-1.2z"/></g>
+      </svg></div>
+      <div class="t"><span class="no">04</span><h2>المشروبات الخاصة</h2><span class="en">Signature</span></div>
+    </div>
+    <div class="sig reveal">
+      <span class="badge">SIGNATURE DRINK</span>
+      <h3>ميكس تايكر مكسيكي</h3>
+      <div class="en">Mixed Tiger Mexican</div>
+      <div class="price">3,000 <i>IQD</i></div>
+    </div>
+  </section>
+
+  <!-- FRUIT -->
+  <section class="sec" id="fruit">
+    <div class="sec-head reveal">
+      <span class="ghost">FRUITS</span>
+      <div class="art"><svg viewBox="0 0 96 110">
+        <circle cx="34" cy="52" r="11" fill="#ff8a1f" opacity=".9"/>
+        <path d="M48 40c8-2 14 6 10 14s-14 6-14-2 2-10 4-12z" fill="#ff3d5a"/>
+        <circle cx="64" cy="54" r="10" fill="#e53935" opacity=".9"/><path d="M64 44c1-4 4-6 7-6" stroke="#7ddc6a" stroke-width="1.6" fill="none"/>
+        <path d="M22 58q10-14 26-6" stroke="#ffe066" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M14 62h68a34 30 0 0 1-68 0z" fill="rgba(255,61,139,.1)" stroke="#d9b77c" stroke-width="1.6"/>
+        <path d="M36 92h24" stroke="#d9b77c" stroke-width="1.6" stroke-linecap="round"/>
+      </svg></div>
+      <div class="t"><span class="no">05</span><h2>الفواكه</h2><span class="en">Fruits</span></div>
+    </div>
+    <div class="list fruit reveal">
+      <h3>ماعون فواكه مشكلة</h3>
+      <div class="en">Mixed Fruit Platter</div>
+      <div class="price">5,000 <i>IQD</i></div>
+      <p>يتكون من خمسة أنواع من الفواكه الطازجة</p>
+      <div class="fchips">
+        <span><i style="background:#ffe066;color:#ffe066"></i>موز</span>
+        <span><i style="background:#ff3d5a;color:#ff3d5a"></i>فراولة</span>
+        <span><i style="background:#ffc233;color:#ffc233"></i>أناناس</span>
+        <span><i style="background:#e53935;color:#e53935"></i>تفاح</span>
+        <span><i style="background:#ff8a1f;color:#ff8a1f"></i>برتقال</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOOKAH -->
+  <section class="sec" id="hookah">
+    <div class="sec-head reveal">
+      <span class="ghost">HOOKAH</span>
+      <div class="art"><svg viewBox="0 0 96 110">
+        <g class="smoke"><path d="M48 18c-6-6 6-10 0-16"/><path d="M54 18c-6-6 6-10 0-16"/></g>
+        <path d="M40 20h16l-3 8H43z" fill="rgba(217,183,124,.25)" stroke="#d9b77c" stroke-width="1.4"/>
+        <path d="M48 28v34" stroke="#d9b77c" stroke-width="2"/>
+        <path d="M40 36h16M42 46h12" stroke="#d9b77c" stroke-width="1.4"/>
+        <path d="M48 62c-16 0-22 12-22 22a22 18 0 0 0 44 0c0-10-6-22-22-22z" fill="rgba(255,61,139,.18)" stroke="#ff7eb3" stroke-width="1.6"/>
+        <path d="M60 50c16 2 26 14 22 34" fill="none" stroke="#f3d9a4" stroke-width="1.4" stroke-dasharray="3 3"/>
+      </svg></div>
+      <div class="t"><span class="no">06</span><h2>النراكيل</h2><span class="en">Hookah</span></div>
+    </div>
+    <div class="list reveal">
+      <div class="item"><span class="n">نركيلة إنكليزي<small>English Hookah</small></span><i class="d"></i><span class="p">6,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">نركيلة علكة ونعناع<small>Gum &amp; Mint</small></span><i class="d"></i><span class="p">6,000<i>IQD</i></span></div>
+      <div class="item"><span class="n">نركيلة ليمون ونعناع<small>Lemon &amp; Mint</small></span><i class="d"></i><span class="p">6,000<i>IQD</i></span></div>
+    </div>
+  </section>
+
+  <footer class="foot reveal">
+    <span class="ladies">🎀 للسيدات فقط</span>
+    <p>طيبة الاركوازي — صالون وسبا للسيدات<br>بغداد – الدورة – شارع المصافي – قرب كلية الفارابي</p>
+    <div class="btns">
+      <a class="main" href="../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>موقع الصالون</a>
+      <a href="https://www.instagram.com/hoqhh/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>انستغرام</a>
+      <a href="tel:+9647747776497">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a>
+    </div>
+    <div class="sign">Teba Alarkwazi Café</div>
+  </footer>
+</main>
+
+<a class="top" id="top" href="#" aria-label="للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></a>
+
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const intro=document.getElementById('intro');
+  let started=false;
+  const start=()=>{if(started)return;started=true;intro.classList.add('done');document.body.classList.add('ready');setTimeout(()=>intro.remove(),1000)};
+  intro.addEventListener('click',start);
+  if(reduce)start();else{addEventListener('load',()=>setTimeout(start,1500));setTimeout(start,3500)}
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // stagger rows
+  document.querySelectorAll('.list .item').forEach((it,i,all)=>{it.style.transition='opacity .7s ease,transform .7s cubic-bezier(.19,1,.22,1)';});
+
+  // scroll spy
+  const chips=[...document.querySelectorAll('.chip')],scroller=document.getElementById('chips');
+  const secs=chips.map(c=>document.querySelector(c.getAttribute('href')));
+  const spy=()=>{
+    let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+    chips.forEach((c,i)=>c.classList.toggle('on',i===cur));
+    const a=chips[cur];const target=a.offsetLeft-(scroller.clientWidth-a.clientWidth)/2;
+    if(Math.abs(scroller.scrollLeft-target)>4)scroller.scrollTo({left:target,behavior:'smooth'});
+    document.getElementById('top').classList.toggle('on',scrollY>600);
+  };
+  let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{spy();tick=false})}},{passive:true});spy();
+
+  // ambient bokeh particles
+  if(reduce)return;
+  const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,P=[];
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'};
+  size();addEventListener('resize',size);
+  const cols=['255,61,139','217,183,124','255,198,220'];
+  for(let i=0;i<18;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.00025+.00008,a:Math.random()*Math.PI*2,c:cols[i%3]});
+  const draw=()=>{cx.clearRect(0,0,W,H);const d=W/innerWidth;
+    P.forEach(p=>{p.y-=p.v;p.a+=.01;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+      const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H,r=p.r*d*3;
+      const g=cx.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,'rgba('+p.c+',.35)');g.addColorStop(1,'rgba('+p.c+',0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*4,0,7);cx.fill()});
+    requestAnimationFrame(draw)};
+  draw();
+})();
+</script>
+</body>
+</html>
