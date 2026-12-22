@@ -256,7 +256,8 @@ select.in option{background:#1a1217}
 <script>
 'use strict';
 /* ================= إعدادات ================= */
-const CFG={owner:(/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname)||[,'teeba-design'])[1],repo:'tayba-spa',branch:'main',content:'content.json',vault:'admin/vault.json',uploads:'uploads',iter:600000,idle:30*60*1000};
+const _own=(/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname)||[,'teeba-design'])[1];
+const CFG={owner:_own,repo:(/^\/tayba-spa(\/|$)/.test(location.pathname)?'tayba-spa':_own+'.github.io'),branch:'main',content:'content.json',vault:'admin/vault.json',uploads:'uploads',iter:600000,idle:30*60*1000};
 const MOCK=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]mock=1/.test(location.search);
 const API=`https://api.github.com/repos/${CFG.owner}/${CFG.repo}`;
 const te=new TextEncoder(),td=new TextDecoder();
@@ -371,7 +372,7 @@ async function loadVault(){
 function apiMsg(e){
   if(!e||e.status===0)return 'ما كو اتصال بالانترنت، تأكدي من النت وعيدي المحاولة';
   if(e.status===401)return 'مفتاح GitHub (التوكن) منتهي أو غلط — بدّليه من صفحة الحساب والأمان';
-  if(e.status===403||e.status===404)return 'المفتاح ما عنده صلاحية كتابة على المستودع tayba-spa (Contents: Read and write)';
+  if(e.status===403||e.status===404)return 'المفتاح ما عنده صلاحية كتابة على المستودع '+CFG.repo+' (Contents: Read and write)';
   if(e.status===409||e.status===422)return 'صار تعارض بالحفظ، حدّثي الصفحة وعيدي المحاولة';
   return 'صار خطأ: '+(e.message||e);
 }
@@ -498,7 +499,7 @@ function showSetup(){
 function helpBox(open){return el('details',{class:'help',open:open||null},el('summary',null,'شلون أطلع مفتاح GitHub؟'),el('ol',{html:`
     <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء التوكن</a> (حساب <b>${CFG.owner}</b>).</li>
     <li>الاسم: <b>tayba-admin</b> — Expiration: سنة أو No expiration.</li>
-    <li>Repository access ← <b>Only select repositories</b> ← اختاري <b>tayba-spa</b>.</li>
+    <li>Repository access ← <b>Only select repositories</b> ← اختاري <b>${CFG.repo}</b>.</li>
     <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b>.</li>
     <li>اضغطي <b>Generate token</b> وانسخيه والصقيه هنا.</li>`}))}
 async function ensureToken(){
@@ -834,7 +835,7 @@ function pageSecurity(v){
         el('button',{class:'btn',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'})),download:`tayba-backup-${new Date().toISOString().slice(0,10)}.json`});a.click()}},ico('dl'),'تنزيل نسخة احتياطية'),
         (()=>{const fi=el('input',{type:'file',accept:'.json,application/json',hidden:true});fi.onchange=async()=>{const fl=fi.files[0];fi.value='';if(!fl)return;try{const d=JSON.parse(await fl.text());if(!d.site||!d.menu)throw 0;if(await ask('استرجاع نسخة','راح تنحط النسخة مكان المحتوى الحالي (وما تنشر إلا لما تضغطين حفظ ونشر). نكمل؟','استرجعي','إلغاء')){C=d;changed();toast('انسترجعت النسخة — اضغطي حفظ ونشر','ok')}}catch(e){toast('هذا الملف مو نسخة احتياطية صحيحة','err')}};
           return el('span',null,fi,el('button',{class:'btn',onclick:()=>fi.click()},ico('upload'),'استرجاع من ملف'))})())),
-    el('div',{class:'note'},ico('shield'),el('span',null,'نسيتي كلمة المرور؟ لازم تحذفين الملف admin/vault.json من مستودع tayba-spa على GitHub، وبعدها تفتحين اللوحة وتسوين إعداد جديد بمفتاح GitHub.'))
+    el('div',{class:'note'},ico('shield'),el('span',null,'نسيتي كلمة المرور؟ لازم تحذفين الملف admin/vault.json من مستودع '+CFG.repo+' على GitHub، وبعدها تفتحين اللوحة وتسوين إعداد جديد بمفتاح GitHub.'))
   );
 }
 
