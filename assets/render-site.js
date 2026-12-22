@@ -35,7 +35,10 @@
     // hero
     const H = S.hero;
     const hv = $('.hero-img video'), hi = $('.hero-img img');
-    if (H.video && hv) { if (H.image) hv.poster = src(H.image); if (!hv.getAttribute('src') || !hv.src.endsWith(H.video)) hv.src = src(H.video); hv.muted = true; const p = hv.play(); if (p) p.catch(() => {}); }
+    if (H.video && hv) { if (H.image) hv.poster = src(H.image); if (!hv.getAttribute('src') || !hv.src.endsWith(H.video)) hv.src = src(H.video); hv.muted = true; hv.defaultMuted = true; hv.setAttribute('muted', ''); hv.playsInline = true;
+      const kick = () => { const p = hv.play(); if (p) p.catch(() => {}); };
+      kick(); ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, function once() { if (hv.paused) kick(); removeEventListener(ev, once); }, { passive: true }));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && hv.paused) kick(); }); }
     else if (hv) { const im = document.createElement('img'); im.src = src(H.image); im.alt = B.name; hv.replaceWith(im); }
     else if (hi) { hi.src = H.image; hi.alt = B.name; }
     set('.hero-copy', `
