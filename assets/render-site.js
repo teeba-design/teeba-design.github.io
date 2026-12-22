@@ -34,7 +34,10 @@
 
     // hero
     const H = S.hero;
-    const hi = $('.hero-img img'); if (hi) { hi.src = H.image; hi.alt = B.name; }
+    const hv = $('.hero-img video'), hi = $('.hero-img img');
+    if (H.video && hv) { if (H.image) hv.poster = src(H.image); if (!hv.getAttribute('src') || !hv.src.endsWith(H.video)) hv.src = src(H.video); hv.muted = true; const p = hv.play(); if (p) p.catch(() => {}); }
+    else if (hv) { const im = document.createElement('img'); im.src = src(H.image); im.alt = B.name; hv.replaceWith(im); }
+    else if (hi) { hi.src = H.image; hi.alt = B.name; }
     set('.hero-copy', `
       <span class="eyebrow fade d1">${esc(H.eyebrow)}</span>
       <h1><span class="line"><span>${esc(H.line1)}</span></span><span class="line"><span class="glow">${esc(H.line2)}</span></span></h1>

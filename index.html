@@ -73,7 +73,7 @@ body.intro-on{overflow:hidden}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hero-img{position:absolute;inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:min(58vw,760px);z-index:-2}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 20%;animation:kenburns 18s ease-out both;
+.hero-img img,.hero-img video{width:100%;height:100%;object-fit:cover;object-position:center 20%;animation:kenburns 18s ease-out both;
   -webkit-mask-image:linear-gradient(to right,#000 40%,transparent 96%);
   mask-image:linear-gradient(to right,#000 40%,transparent 96%);}
 @keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1)}}
@@ -240,7 +240,7 @@ footer svg{width:18px;height:18px}
   .nav.open .links{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;background:rgba(11,7,9,.97);padding:10px 4vw 20px;border-bottom:1px solid var(--line)}
   .nav.open .links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
   .hero-img{width:100%;opacity:.5}
-  .hero-img img{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 60%);mask-image:linear-gradient(to top,transparent 0,#000 60%)}
+  .hero-img img,.hero-img video{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 60%);mask-image:linear-gradient(to top,transparent 0,#000 60%)}
   .hero{align-items:flex-end;padding-bottom:90px}
   .about .grid,.book .grid{grid-template-columns:1fr;gap:44px}
   .frame{max-width:460px;margin-inline:auto;width:100%}
@@ -267,7 +267,7 @@ footer svg{width:18px;height:18px}
 /* no entrance animation: show the first screen immediately */
 .hero .bars{display:none!important}
 .hero .fade,.hero h1 .line span{opacity:1!important;transform:none!important;transition:none!important}
-.hero-img img{animation:none!important;transform:none!important}
+.hero-img img,.hero-img video{animation:none!important;transform:none!important}
 
 /* ===== TA gold logo ===== */
 @keyframes goldShine{0%{background-position:200% 50%}100%{background-position:-100% 50%}}
@@ -317,7 +317,7 @@ footer svg{width:18px;height:18px}
 <!-- HERO -->
 <section class="hero" id="top" style="padding:0">
   <div class="bars"></div>
-  <div class="hero-img"><img src="img/makeup-hero.jpg" alt="مكياج من أعمال طيبة الاركوازي سبا"></div>
+  <div class="hero-img"><video src="img/hero-bride.mp4" poster="img/hero-bride.jpg" autoplay muted loop playsinline preload="auto" aria-label="عروس من أعمال طيبة الاركوازي سبا"></video></div>
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow fade d1">Teba Alarkwazi Spa</span>
@@ -611,7 +611,7 @@ footer svg{width:18px;height:18px}
 
 <div class="lb" id="lb"><button aria-label="إغلاق">×</button><img alt=""></div>
 
-<script src="assets/render-site.js?v=20261222"></script>
+<script src="assets/render-site.js?v=20261222b"></script>
 <script>
 (function(){
   const intro=document.getElementById('intro');

@@ -23,7 +23,7 @@
    "mapLink": "https://maps.google.com/?cid=8811249669959663170"
   },
   "hero": {
-   "image": "img/makeup-hero.jpg",
+   "image": "img/hero-bride.jpg",
    "eyebrow": "Teba Alarkwazi Spa",
    "line1": "طيبة",
    "line2": "الاركوازي",
@@ -48,7 +48,8 @@
      "suffix": "",
      "label": "يومياً، صباحاً لمساءً"
     }
-   ]
+   ],
+   "video": "img/hero-bride.mp4"
   },
   "marquee": [
    "مكياج",
