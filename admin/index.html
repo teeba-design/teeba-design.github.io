@@ -256,7 +256,7 @@ select.in option{background:#1a1217}
 <script>
 'use strict';
 /* ================= إعدادات ================= */
-const CFG={owner:'ab-almusawi',repo:'tayba-spa',branch:'main',content:'content.json',vault:'admin/vault.json',uploads:'uploads',iter:600000,idle:30*60*1000};
+const CFG={owner:(/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname)||[,'teeba-design'])[1],repo:'tayba-spa',branch:'main',content:'content.json',vault:'admin/vault.json',uploads:'uploads',iter:600000,idle:30*60*1000};
 const MOCK=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]mock=1/.test(location.search);
 const API=`https://api.github.com/repos/${CFG.owner}/${CFG.repo}`;
 const te=new TextEncoder(),td=new TextDecoder();
@@ -496,7 +496,7 @@ function showSetup(){
 }
 
 function helpBox(open){return el('details',{class:'help',open:open||null},el('summary',null,'شلون أطلع مفتاح GitHub؟'),el('ol',{html:`
-    <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء التوكن</a> (حساب <b>ab-almusawi</b>).</li>
+    <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء التوكن</a> (حساب <b>${CFG.owner}</b>).</li>
     <li>الاسم: <b>tayba-admin</b> — Expiration: سنة أو No expiration.</li>
     <li>Repository access ← <b>Only select repositories</b> ← اختاري <b>tayba-spa</b>.</li>
     <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b>.</li>
