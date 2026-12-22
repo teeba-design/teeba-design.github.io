@@ -166,6 +166,8 @@ section{position:relative;padding:120px 0}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .svc-card{position:relative;border-radius:22px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
 .svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.19,1,.22,1),filter 1s}
+.svc-card img.rot{opacity:0;animation-name:svcRot;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:backwards}
+@keyframes svcRot{0%{opacity:0}6%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
 .svc-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,7,9,.95) 10%,rgba(11,7,9,.2) 60%,transparent)}
 .svc-card:hover img{transform:scale(1.08);filter:saturate(1.15)}
 .svc-card .in{padding:28px}
@@ -606,7 +608,7 @@ footer svg{width:18px;height:18px}
       </div>
       <div class="visit reveal">
         <iframe title="موقع طيبة الاركوازي سبا" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=%D9%83%D9%84%D9%8A%D8%A9+%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D8%A7%D8%A8%D9%8A+%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9+%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9+%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF&output=embed"></iframe>
+          src="https://www.google.com/maps?q=33.2582317,44.4023462&output=embed"></iframe>
         <div class="info">
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>العنوان</b>بغداد – الدورة – شارع المصافي – بالقرب من كلية الفارابي – شارع (مدخل) الواحة</span></div>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>أوقات الدوام</b>يومياً من 10 صباحاً إلى 9 مساءً — عروض الصباح من 10 إلى 2</span></div>
@@ -648,7 +650,7 @@ footer svg{width:18px;height:18px}
 
 <div class="lb" id="lb"><button aria-label="إغلاق">×</button><img alt=""></div>
 
-<script src="assets/render-site.js"></script>
+<script src="assets/render-site.js?v=20261222"></script>
 <script>
 (function(){
   const intro=document.getElementById('intro');

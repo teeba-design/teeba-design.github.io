@@ -19,7 +19,8 @@
    "threads": "hoqhh",
    "address": "بغداد – الدورة – شارع المصافي – بالقرب من كلية الفارابي – شارع (مدخل) الواحة",
    "hours": "يومياً من 10 صباحاً إلى 9 مساءً — عروض الصباح من 10 إلى 2",
-   "mapQuery": "كلية الفارابي الجامعة الدورة بغداد"
+   "mapQuery": "33.2582317,44.4023462",
+   "mapLink": "https://maps.google.com/?cid=8811249669959663170"
   },
   "hero": {
    "image": "img/makeup-hero.jpg",
@@ -116,11 +117,16 @@
      "badge": "6D من 200 ألف · كوكيز 190 ألف"
     },
     {
-     "image": "img/hijab-salon.jpg",
+     "image": "img/hijab-1.jpg",
      "icon": "🎀",
      "title": "قسم خاص للمحجبات",
      "desc": "خصوصية وراحة تامة، والصالون للسيدات فقط. دللي نفسج وإنتِ مرتاحة.",
-     "badge": "للسيدات فقط"
+     "badge": "للسيدات فقط",
+     "images": [
+      "img/hijab-1.jpg",
+      "img/hijab-2.jpg",
+      "img/hijab-3.jpg"
+     ]
     },
     {
      "image": "img/makeup-glam.jpg",

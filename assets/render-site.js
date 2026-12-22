@@ -61,7 +61,7 @@
     // services
     const SV = S.services; show('#services', SV.show, '#services');
     set('#services .wrap', head(SV) + `<div class="svc">${(SV.cards || []).map(c => c.image
-      ? `<article class="svc-card reveal"><img src="${src(c.image)}" alt="${esc(c.title)}" loading="lazy"><div class="in"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${c.badge ? `<span class="from">${esc(c.badge)}</span>` : ''}</div></article>`
+      ? `<article class="svc-card reveal">${(c.images && c.images.length > 1) ? c.images.map((im, k) => `<img class="rot" src="${src(im)}" alt="${esc(c.title)}" loading="lazy" style="animation-duration:${c.images.length * 4}s;animation-delay:${k * 4}s">`).join('') : `<img src="${src(c.image)}" alt="${esc(c.title)}" loading="lazy">`}<div class="in"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${c.badge ? `<span class="from">${esc(c.badge)}</span>` : ''}</div></article>`
       : `<article class="svc-card text reveal"><div class="in"><div class="ico">${esc(c.icon || '✦')}</div><div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${c.badge ? `<span class="from">${esc(c.badge)}</span>` : ''}</div></div></article>`).join('')}</div>`);
 
     // prices
@@ -89,7 +89,7 @@
     const map = 'https://www.google.com/maps?q=' + encodeURIComponent(K.mapQuery || K.address) + '&output=embed';
     set('#visit .wrap', head(BK) + `<div class="grid"><div class="steps">${(BK.steps || []).map(s => `<div class="step reveal"><div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div></div>`).join('')}</div>
       <div class="visit reveal"><iframe title="الموقع على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(map)}"></iframe>
-      <div class="info"><div>${ICON.pin}<span><b>العنوان</b>${esc(K.address)}</span></div><div>${ICON.clock}<span><b>أوقات الدوام</b>${esc(K.hours)}</span></div>
+      <div class="info"><div>${ICON.pin}<span><b>العنوان</b>${esc(K.address)}${K.mapLink ? `<br><a href="${esc(K.mapLink)}" target="_blank" rel="noopener" style="color:var(--gold)">افتحي الموقع بخرائط كوكل ←</a>` : ''}</span></div><div>${ICON.clock}<span><b>أوقات الدوام</b>${esc(K.hours)}</span></div>
       <div>${ICON.phone}<span><b>للحجز والاستفسار</b><a href="${tel}" dir="ltr">${esc(fmtPhone(K.phone))}</a></span></div></div></div></div>`);
 
     // cta
