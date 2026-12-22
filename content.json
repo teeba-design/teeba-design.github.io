@@ -121,12 +121,7 @@
      "icon": "🎀",
      "title": "قسم خاص للمحجبات",
      "desc": "خصوصية وراحة تامة، والصالون للسيدات فقط. دللي نفسج وإنتِ مرتاحة.",
-     "badge": "للسيدات فقط",
-     "images": [
-      "img/hijab-1.jpg",
-      "img/hijab-2.jpg",
-      "img/hijab-3.jpg"
-     ]
+     "badge": "للسيدات فقط"
     },
     {
      "image": "img/makeup-glam.jpg",
